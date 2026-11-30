@@ -5,6 +5,7 @@ description: "SAP BDC에 모은 데이터를 Snowflake·Databricks·BigQuery·Fa
 date: 2026-11-29T09:00:00+09:00
 category: data-integration
 tags: ["SAP", "BDC", "BDC Connect", "Datasphere", "데이터 연계", "SAP 약관", "개인정보 국외이전", "Microsoft Fabric"]
+updated: 2026-11-30T12:00:00+09:00
 draft: false
 ---
 [지난 글](/posts/sap-odp-rfc-block-2026/)에서 SAP 데이터를 꺼내던 뒷문(ODP-RFC)이 연말에 닫히고, SAP가 권하는 정문은 **BDC(Business Data Cloud)** 라고 적었습니다. 그 글을 보고 가장 많이 받은 질문이 이것입니다.
@@ -15,7 +16,7 @@ draft: false
 
 길은 세 갈래이고 길마다 비용이 크게 다릅니다. 그리고 하나 더 있습니다. 정문은 SAP가 권하는 길이 맞지만, **아무 조건 없이 드나드는 길은 아닙니다.** 올해 그 조건을 정한 약관이 두 번 바뀌었습니다.
 
-> **2026년 11월 27일 현재 기준**입니다. 비용 숫자는 SAP 사이징 가이드(SDG v10-2026)에 실린 **예시 요율로 계산한 것**이고 실제 청구는 계약이 우선합니다. 약관은 BDC Supplement v11-2026(2026-11-02 게시) 기준이며, 고객에게는 주문서에 적용된 판이 우선합니다. 이 글은 법률 자문이 아닙니다.
+> **2026년 11월 27일 현재 기준**입니다. 비용 숫자는 SAP 서비스 설명 가이드(Service Description Guide, SDG v10-2026)에 실린 **예시 요율로 계산한 것**이고 실제 청구는 계약이 우선합니다. 약관은 BDC Supplement v11-2026(2026-11-02 게시) 기준이며, 고객에게는 주문서에 적용된 판이 우선합니다. 이 글은 법률 자문이 아닙니다.
 
 ## 한 줄 요약 — 세 가지 숫자
 
@@ -151,7 +152,7 @@ BDC 쪽 요금은 **CU(Capacity Unit)** 라는 구독 포인트로 차감됩니�
 
 - SAP Help, Data Center Availability in SAP Business Data Cloud (2026-11-27 조회)
 - SAP Business Data Cloud Supplement v11-2026 (2026-11-02 게시) 1.8조·3장 (v7-2025에서는 정의가 1.13조)
-- SAP Business Data Cloud Sizing & Deployment Guide (SDG) v10-2026 (2026-10)
+- SAP Business Data Cloud Service Description Guide (SDG) v10-2026 (2026-10)
 - Google Cloud, Set up cross-cloud connection for SAP Business Data Cloud (2026-11-19 갱신)
 - Google Cloud, [SAP and Google Cloud launch BDC Connect for BigQuery](https://cloud.google.com/blog/products/sap-google-cloud/sap-and-google-cloud-launch-bdc-connect-for-bigquery/) (2026-07-27)
 - SAP News, [SAP BDC and the Autonomous Enterprise](https://news.sap.com/2026/05/sap-bdc-accelerate-autonomous-enterprise/) (2026-05-13)
