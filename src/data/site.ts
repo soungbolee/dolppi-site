@@ -11,6 +11,8 @@ export const SITE = {
   // 네이버 서치어드바이저·구글 서치콘솔 소유 확인 코드 (발급받으면 입력)
   naverVerification: '',
   googleVerification: '',
+  // Google Analytics 4 측정 ID (비우면 GA 코드를 넣지 않음)
+  gaMeasurementId: 'G-EFX6LHSPTC',
 };
 
 export const CATEGORIES = [
