@@ -1,0 +1,34 @@
+---
+// 글 아래 댓글 (giscus — GitHub Discussions 에 저장). site.ts 의 giscus 값이 다 채워져야 켜진다.
+import { SITE } from '../data/site';
+const g = SITE.giscus;
+const on = g.repo && g.repoId && g.category && g.categoryId;
+---
+{on && (
+  <section class="comments" aria-label="댓글">
+    <p class="box-title" style="font-size:18px">댓글</p>
+    <p class="hint">GitHub 계정으로 로그인하면 댓글을 남길 수 있습니다.</p>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo={g.repo}
+      data-repo-id={g.repoId}
+      data-category={g.category}
+      data-category-id={g.categoryId}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="light"
+      data-lang="ko"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+)}
+<style>
+  .comments { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .hint { font-size: 14px; color: var(--muted); margin: 4px 0 16px; }
+</style>

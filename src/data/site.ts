@@ -17,6 +17,13 @@ export const SITE = {
   gaPropertyId: '567472150',
   // Looker Studio 보고서 퍼가기 URL(공유를 '제한됨'으로 두면 내 구글 계정으로 로그인했을 때만 보임)
   lookerEmbedUrl: 'https://datastudio.google.com/embed/reporting/eab33832-a16a-4af7-8338-ed6c4a743aa6/page/gc0EG',
+  // 댓글(giscus). 저장소 Discussions 켜기 + giscus 앱 설치 뒤 categoryId 를 채우면 글 아래에 댓글이 켜짐
+  giscus: {
+    repo: 'soungbolee/dolppi-site',
+    repoId: 'R_kgDOVz4BGA',
+    category: 'Announcements',
+    categoryId: '',
+  },
 };
 
 export const CATEGORIES = [

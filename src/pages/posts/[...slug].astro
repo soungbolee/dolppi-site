@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
 import Logo from '../../components/Logo.astro';
 import { render, getCollection } from 'astro:content';
 import { getPosts, fmtDate, readingMinutes, type Post } from '../../lib/posts';
@@ -64,6 +65,8 @@ const related = (await getCollection('company')).filter((c) => c.data.category =
           ))}
         </section>
       )}
+
+      <Comments />
     </article>
 
     {toc.length > 0 && (
