@@ -8,8 +8,9 @@ interface Props {
   description?: string;
   ogImage?: string;
   article?: { published: Date; modified?: Date };
+  noindex?: boolean;     // 검색 제외 + 방문 집계 제외 (개인용 페이지)
 }
-const { title, description = SITE.description, ogImage = '/img/og-default.png', article } = Astro.props;
+const { title, description = SITE.description, ogImage = '/img/og-default.png', article, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogUrl = new URL(ogImage, SITE.url).href;
@@ -32,6 +33,7 @@ const isActive = (href: string) =>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
@@ -50,7 +52,7 @@ const isActive = (href: string) =>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  {SITE.gaMeasurementId && (
+  {SITE.gaMeasurementId && !noindex && (
     <>
       <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}></script>
       <script is:inline define:vars={{ gaId: SITE.gaMeasurementId }}>

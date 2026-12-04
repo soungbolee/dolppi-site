@@ -1,0 +1,42 @@
+---
+// 개인용 방문 통계 바로가기. 메뉴·사이트맵·검색에 노출하지 않음.
+// 숫자 자체는 Google Analytics 로그인 뒤에만 보이므로, 이 주소를 누가 알아도 통계는 보이지 않는다.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+const base = 'https://analytics.google.com/analytics/web/';
+const p = SITE.gaPropertyId;
+const links = [
+  { label: '실시간', desc: '지금 사이트에 있는 사람, 보고 있는 글', href: p ? `${base}#/p${p}/realtime/overview` : base },
+  { label: '보고서 홈', desc: '최근 7·28일 방문자, 인기 글, 유입 경로 요약', href: p ? `${base}#/p${p}/reports/intelligenthome` : base },
+  { label: '글별 조회수', desc: '보고서 → 참여도 → 페이지 및 화면', href: p ? `${base}#/p${p}/reports/intelligenthome` : base },
+];
+---
+<Base title="방문 통계" noindex>
+  <section class="narrow stats">
+    <p class="eyebrow">나만 보는 페이지</p>
+    <h1>돌삐 방문 통계</h1>
+    <p class="body">숫자는 Google Analytics에서 보입니다. 내 구글 계정으로 로그인돼 있어야 열립니다. 이 페이지 방문은 집계하지 않습니다.</p>
+    <div class="links">
+      {links.map((l) => (
+        <a class="card" href={l.href} target="_blank" rel="noopener noreferrer">
+          <span class="card-title">{l.label} ↗</span>
+          <span class="card-desc">{l.desc}</span>
+        </a>
+      ))}
+    </div>
+    {SITE.lookerEmbedUrl && (
+      <div class="embed">
+        <iframe src={SITE.lookerEmbedUrl} title="돌삐 방문 통계 보고서" loading="lazy" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      </div>
+    )}
+    <p class="fine">측정 ID {SITE.gaMeasurementId}{p ? ` · 속성 ID ${p}` : ''}</p>
+  </section>
+</Base>
+<style>
+  .stats { padding-top: 48px; padding-bottom: 72px; }
+  .stats h1 { margin: 6px 0 12px; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
+  .embed { position: relative; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 8px 0 24px; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .fine { font-size: 13px; color: var(--muted); }
+</style>
