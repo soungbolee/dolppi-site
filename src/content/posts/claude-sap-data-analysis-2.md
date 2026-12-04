@@ -2,7 +2,7 @@
 title: "SAP용 MCP 서버를 직접 만들 때 알아야 할 것 — 도구 설계부터 로그인까지"
 subtitle: "클로드가 SAP 데이터를 제대로 읽게 하는 건 모델이 아니라 서버 쪽 설계였다"
 description: "클로드(Claude)에 SAP S/4HANA를 붙이는 MCP 서버를 직접 만들며 배운 것. 질문 단위 도구 설계, 서버 집계, 적용 범위 돌려주기, 사용자 권한 전달, OAuth 로그인에서 막힌 곳과 시험 방법을 정리했습니다."
-date: 2026-12-20T09:00:00+09:00
+date: 2026-12-27T09:00:00+09:00
 category: ai-agent
 tags: ["클로드", "Claude", "SAP", "S/4HANA", "MCP", "MCP 서버", "OAuth", "AI 데이터 분석"]
 series: "클로드로 SAP 데이터 분석하기"
