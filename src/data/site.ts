@@ -22,7 +22,7 @@ export const SITE = {
     repo: 'soungbolee/dolppi-site',
     repoId: 'R_kgDOVz4BGA',
     category: 'Announcements',
-    categoryId: '',
+    categoryId: 'DIC_kwDOVz4BGM4DMsbm',
   },
 };
 
