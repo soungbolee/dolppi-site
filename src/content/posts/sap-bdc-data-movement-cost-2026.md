@@ -146,19 +146,28 @@ SAP가 만든 표준 데이터 프로덕트가 아니라, 우리가 조인·계�
 
 ## SAP에서는 비용을 어디서 보나
 
-여기까지 계산하면서 가장 답답했던 점을 솔직하게 적어 둡니다. **SAP에서는 "이번 달 얼마 썼나"를 한 화면에서 볼 수 없습니다.**
+여기까지 계산하면서 가장 답답했던 점을 솔직하게 적어 둡니다. **SAP에서는 CU 사용량은 볼 수 있지만, "이번 달 얼마 썼고 월말에 얼마가 될지"는 보이지 않습니다.**
 
 Snowflake와 비교하면 차이가 분명합니다. Snowflake는 비용 관리 화면에서 기간별 지출을 크레딧과 금액으로 함께 보여 주고, 비용이 큰 웨어하우스와 쿼리를 순서대로 짚어 주며, 부서별 예산과 초과 알림, 월말 예상까지 한곳에 모아 둡니다. 크레딧 단가도 공개돼 있어 숫자가 곧 금액입니다.
 
-SAP BDC는 사정이 다릅니다.
+SAP 쪽에서 볼 수 있는 곳은 이렇습니다.
 
-- **단가가 공개돼 있지 않습니다.** 화면이 CU를 보여 줘도 금액으로 바꾸려면 계약서를 꺼내야 합니다.
-- **사용량이 여러 화면에 흩어져 있습니다.** 반출 블록(POI)과 실행 시간 사용량은 Datasphere 테넌트 설정에서(6시간마다 갱신), 공간별 반출량은 CU 모니터에서 따로 봐야 합니다.
-- **SAP for Me의 클라우드 사용 현황 화면은 비용용이 아닙니다.** 'Cloud Functional Usage'는 어떤 기능을 얼마나 쓰는지를 보여 줄 뿐, BDC의 CU 소비나 금액은 다루지 않습니다.
-- **예산 알림과 예측이 없습니다.** 앞에서 적었듯 반출 블록을 넘어도 흐름은 멈추지 않으니, 모르는 사이에 넘을 수 있습니다.
+| 어디서 | 무엇이 보이나 | 한계 |
+|---|---|---|
+| Datasphere › 시스템 › 구성 › 테넌트 구성 | 이번 달과 지난달 CU 소비량, 항목별 내역(기본 블록·저장·메모리·데이터 레이크 저장 등), 반출 블록과 실행 시간 사용량 | 약 6시간 늦게 반영, CU로만 표시 |
+| CU 모니터 | 공간(Space)별 반출량 | 비용이 아니라 양 |
+| SAP 가격 계산기(Pricing Calculator) | 구성에 따른 월 CU 예상 | 실제 사용이 아닌 사전 추정 |
+| SAP for Me › Cloud Functional Usage | 어떤 기능을 얼마나 쓰는지 | CU나 비용은 다루지 않음, 월 마감 후 10일쯤 늦게 반영 |
 
-그래서 현실적인 방법은 **직접 모으는 것**입니다. 매달 한 번 위 화면들의 숫자를 모아, 앞의 '우리 회사 숫자로 바꿔 보기' 표에 넣고 계약 단가를 곱합니다. 첫 석 달만 해 보면 우리 회사의 평상 달이 얼마인지 감이 잡히고, 이후에는 그 숫자가 예산선이 됩니다. 번거롭지만, 지금으로서는 이것이 블록 초과를 미리 알아채는 가장 확실한 방법입니다.
+테넌트 구성 화면이 가장 가깝습니다. SAP 지식 문서(KBA 3583153)에 나온 예를 보면 원리를 확인할 수 있습니다. 메모리 256GB로 구성한 테넌트는 64GB마다 시간당 2.28 CU, 곧 시간당 9.12 CU를 씁니다. 월초부터 270시간이 지났다면 약 2,462 CU이고, 화면에 나온 메모리 소비(2,444 CU)와 거의 맞습니다. 앞에서 메모리는 **쓰는 만큼이 아니라 구성한 만큼** 나간다고 적은 것이 바로 이 계산입니다.
 
+그래도 빠진 것이 셋 있습니다.
+
+- **금액이 없습니다.** CU 단가가 공개돼 있지 않아, 금액으로 바꾸려면 계약서를 꺼내야 합니다.
+- **무엇이 비용을 키웠는지 짚어 주지 않습니다.** 어떤 흐름이나 어떤 작업이 CU를 많이 썼는지는 화면을 오가며 직접 찾아야 합니다.
+- **예산 알림과 월말 예측이 없습니다.** 앞에서 적었듯 반출 블록을 넘어도 흐름은 멈추지 않으니, 모르는 사이에 넘을 수 있습니다.
+
+그래서 현실적인 방법은 **직접 모으는 것**입니다. 매달 한 번 테넌트 구성 화면의 CU 소비를 항목별로 옮겨 적고, 앞의 '우리 회사 숫자로 바꿔 보기' 표에 넣어 계약 단가를 곱합니다. 달 중간에도 한 번 보면, 지금까지 쓴 CU를 지난 시간으로 나눠 월말 값을 어림할 수 있습니다. 첫 석 달만 해 보면 우리 회사의 평상 달이 얼마인지 감이 잡히고, 이후에는 그 숫자가 예산선이 됩니다.
 
 ## 견적 전에 SAP에 물을 것
 
@@ -189,7 +198,7 @@ SAP BDC는 사정이 다릅니다.
 - SAP Learning, Working with Replication Flows
 - SAP Community, Replication Flow Blog Series Part 2 (POI)·Part 4 (Sizing), Understanding Capacity Unit Consumption in SAP BDC and SAP Datasphere
 - SAP KBA 3456481, 3600005, 3698760, 3783490, 3467070, 3476309, 3427972
-- SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption
+- SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption (테넌트 구성 화면의 CU 소비 확인 방법과 메모리 계산 예시)
 - SAP for Me, [Cloud Functional Usage](https://support.sap.com/content/s4m/help/reporting/solcap.html)
 - Snowflake, [Optimize Spend with the New Cost Management Interface](https://www.snowflake.com/en/blog/optimize-spend-new-cost-management-interface/) (2023-11)
 - SAP, [SAP Business Data Cloud 가격 안내](https://www.sap.com/sea/products/data-cloud/pricing.html) (CU 단가는 견적 요청 방식)
