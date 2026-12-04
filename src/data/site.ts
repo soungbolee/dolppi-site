@@ -9,7 +9,7 @@ export const SITE = {
   linkedin: '', // 예: https://www.linkedin.com/in/...
   email: '', // 개인 이메일
   // 네이버 서치어드바이저·구글 서치콘솔 소유 확인 코드 (발급받으면 입력)
-  naverVerification: '',
+  naverVerification: 'c62751a143991bfacf1a8c957f60f1bf00c4c9c2',
   googleVerification: '7qgKJ-Ai8MGRFG7ScekCCDrAFPHzZ_BU28h3LqpL_u4',
   // Google Analytics 4 측정 ID (비우면 GA 코드를 넣지 않음)
   gaMeasurementId: 'G-9LGJNTS34H',
