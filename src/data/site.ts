@@ -12,7 +12,7 @@ export const SITE = {
   naverVerification: '',
   googleVerification: '',
   // Google Analytics 4 측정 ID (비우면 GA 코드를 넣지 않음)
-  gaMeasurementId: 'G-EFX6LHSPTC',
+  gaMeasurementId: 'G-9LGJNTS34H',
   // GA4 속성 ID(숫자, 관리 > 속성 설정). 넣으면 방문 통계 바로가기가 이 속성 화면으로 바로 열림
   gaPropertyId: '567349711',
   // Looker Studio 보고서 퍼가기 URL(공유를 '제한됨'으로 두면 내 구글 계정으로 로그인했을 때만 보임)
