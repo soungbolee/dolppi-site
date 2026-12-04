@@ -201,7 +201,7 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 - Forrester, [SAP Is Attempting To Become The Gatekeeper Of Enterprise AI — CIOs Should Push Back](https://www.forrester.com/blogs/sap-is-attempting-to-become-the-gatekeeper-of-enterprise-ai-cios-should-push-back/)
 - Supply Chain Digital, [API Policy: Is Your Supply Chain Ecosystem SAP Compliant?](https://supplychaindigital.com/news/api-policy-is-your-supply-chain-ecosystem-sap-compliant) (DSAG 의장 코멘트)
 - SAPinsider, [SAP API Policy update — developers and partners](https://sapinsider.org/blogs/sap-api-policy-update-developers-partners/)
-- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 연말에 닫힙니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/)
+- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 연말에 닫힙니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/), [SAP 데이터와 Snowflake로 재고 보충을 자동 추천할 수 있을까?](https://blog.aspn.co.kr/sap-snowflake-cortex-reorder-recommendation) (회사 블로그, 같은 재주문 데모)
 
 ---
 
