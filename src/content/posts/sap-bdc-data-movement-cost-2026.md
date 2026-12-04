@@ -144,7 +144,21 @@ SAP가 만든 표준 데이터 프로덕트가 아니라, 우리가 조인·계�
 4. **필요한 컬럼과 행만 보냅니다.** 변경분은 행 전체가 넘어가니, 복제 단계에서 거르고 고르는 것이 반출량을 직접 줄입니다.
 5. **Stop 대신 Pause.** 재시작은 전체 재적재입니다. 운영 절차에 적어 둡니다.
 
-그리고 매달 사용량을 봅니다. 테넌트 설정에서 POI와 실행 시간 사용량(6시간마다 갱신)을, CU 모니터에서 공간별 반출량을 확인할 수 있습니다.
+## SAP에서는 비용을 어디서 보나
+
+여기까지 계산하면서 가장 답답했던 점을 솔직하게 적어 둡니다. **SAP에서는 "이번 달 얼마 썼나"를 한 화면에서 볼 수 없습니다.**
+
+Snowflake와 비교하면 차이가 분명합니다. Snowflake는 비용 관리 화면에서 기간별 지출을 크레딧과 금액으로 함께 보여 주고, 비용이 큰 웨어하우스와 쿼리를 순서대로 짚어 주며, 부서별 예산과 초과 알림, 월말 예상까지 한곳에 모아 둡니다. 크레딧 단가도 공개돼 있어 숫자가 곧 금액입니다.
+
+SAP BDC는 사정이 다릅니다.
+
+- **단가가 공개돼 있지 않습니다.** 화면이 CU를 보여 줘도 금액으로 바꾸려면 계약서를 꺼내야 합니다.
+- **사용량이 여러 화면에 흩어져 있습니다.** 반출 블록(POI)과 실행 시간 사용량은 Datasphere 테넌트 설정에서(6시간마다 갱신), 공간별 반출량은 CU 모니터에서 따로 봐야 합니다.
+- **SAP for Me의 클라우드 사용 현황 화면은 비용용이 아닙니다.** 'Cloud Functional Usage'는 어떤 기능을 얼마나 쓰는지를 보여 줄 뿐, BDC의 CU 소비나 금액은 다루지 않습니다.
+- **예산 알림과 예측이 없습니다.** 앞에서 적었듯 반출 블록을 넘어도 흐름은 멈추지 않으니, 모르는 사이에 넘을 수 있습니다.
+
+그래서 현실적인 방법은 **직접 모으는 것**입니다. 매달 한 번 위 화면들의 숫자를 모아, 앞의 '우리 회사 숫자로 바꿔 보기' 표에 넣고 계약 단가를 곱합니다. 첫 석 달만 해 보면 우리 회사의 평상 달이 얼마인지 감이 잡히고, 이후에는 그 숫자가 예산선이 됩니다. 번거롭지만, 지금으로서는 이것이 블록 초과를 미리 알아채는 가장 확실한 방법입니다.
+
 
 ## 견적 전에 SAP에 물을 것
 
@@ -158,6 +172,7 @@ SAP가 만든 표준 데이터 프로덕트가 아니라, 우리가 조인·계�
 | SAP 표준 데이터 프로덕트를 적재할 때 무엇이 CU로 나가나 | SAP 관리 경로의 유입 비용을 견적에 넣는 방법 |
 | 직접 만든 데이터 프로덕트를 공유하려면 별도 환경 비용이 드나 | 드는 경우 공유와 복제 비교의 고정비가 됨 |
 | Datasphere 로컬 테이블을 원천으로 처음 전체 + 변경분 복제가 되나 | 예전 KBA와 최신 KBA의 설명이 다름 — 테넌트에서 확인 |
+| CU 소비를 한 화면에서 보고 예산 알림을 걸 방법이 있나 | 없다면 매달 직접 모으는 운영 절차가 필요함 |
 
 ## 맺으며
 
@@ -174,6 +189,9 @@ SAP가 만든 표준 데이터 프로덕트가 아니라, 우리가 조인·계�
 - SAP Learning, Working with Replication Flows
 - SAP Community, Replication Flow Blog Series Part 2 (POI)·Part 4 (Sizing), Understanding Capacity Unit Consumption in SAP BDC and SAP Datasphere
 - SAP KBA 3456481, 3600005, 3698760, 3783490, 3467070, 3476309, 3427972
+- SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption
+- SAP for Me, [Cloud Functional Usage](https://support.sap.com/content/s4m/help/reporting/solcap.html)
+- Snowflake, [Optimize Spend with the New Cost Management Interface](https://www.snowflake.com/en/blog/optimize-spend-new-cost-management-interface/) (2023-11)
 - SAP, [SAP Business Data Cloud 가격 안내](https://www.sap.com/sea/products/data-cloud/pricing.html) (CU 단가는 견적 요청 방식)
 - 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 연말에 닫힙니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/), [가져온 SAP 데이터, 어디까지 써도 될까](/posts/sap-data-usage-limits-2026/)
 
