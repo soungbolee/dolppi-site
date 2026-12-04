@@ -11,7 +11,7 @@ draft: false
 
 "BDC Connect로 Snowflake에 가져왔다고 칩시다. 그다음엔 뭘 해도 되나요? 수요예측 모델을 만들고, 그 결과를 AI로 설명하고, 부족한 물량은 SAP에 바로 주문을 넣고 싶은데요."
 
-비유를 이어 가겠습니다. SAP ERP가 **창고**, BDC가 **정문과 정리 건물**, 분석·AI 플랫폼이 **사무실**이었습니다. 이번 글은 사무실로 가져온 서류를 **어디에 두고, 무엇에 쓰고, 다시 창고로 무엇을 보낼 수 있는지**에 관한 이야기입니다. 기준은 2026년 11월 29일 현재 공개된 약관과 정책이고, 제가 읽은 대로 옮긴 것입니다. 우리 계약에 어떻게 적용되는지는 법무와 SAP에 확인하세요.
+비유를 이어 가겠습니다. SAP ERP가 **창고**, BDC가 **정문과 정리 건물**, 분석·AI 플랫폼이 **사무실**이었습니다. 이번 글은 사무실로 가져온 서류를 **어디에 두고, 무엇에 쓰고, 다시 창고로 무엇을 보낼 수 있는지**에 관한 이야기입니다. 기준은 2026년 12월 4일 현재 공개된 약관과 정책이고, 제가 읽은 대로 옮긴 것입니다. 우리 계약에 어떻게 적용되는지는 법무와 SAP에 확인하세요.
 
 ## 한 줄 요약
 
@@ -35,7 +35,7 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 
 느릴 수 있습니다. zero-copy는 조회할 때마다 원격 파일을 처음부터 읽는 구조라서, Databricks 커뮤니티의 답변처럼 공유 테이블은 로컬 캐시 없이 매번 '차가운 읽기'를 하고 데이터가 클수록 네트워크 부담이 커집니다. 파일 구성(파티션, 파일 크기)도 제공자 쪽이 관리하므로 받는 쪽이 손볼 수 없습니다.
 
-그래서 업계의 일반적인 답은 **"자주 크게 읽는 테이블만 받아 둔다"**입니다. 여기서 많은 분이 오해합니다. "받아 두려면 결국 복사해야 하고, 복사는 80배 비싸다면서요?"
+그래서 업계의 일반적인 답은 "**자주 크게 읽는 테이블만 받아 둔다**"입니다. 여기서 많은 분이 오해합니다. "받아 두려면 결국 복사해야 하고, 복사는 80배 비싸다면서요?"
 
 그렇지 않습니다. 지난 글의 80배는 **Datasphere에서 복제(Premium Outbound Integration)로 내보낼 때**와 **BDC Connect로 공유할 때**의 차이였습니다. ②의 사본은 사무실이 **BDC Connect로 한 번 읽어 자기 테이블에 넣는 것**이라, SAP에 내는 비용도 BDC Connect 요율 그대로입니다.
 
@@ -55,7 +55,7 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 
 ## 약관이 말하는 '일시 보관'이란
 
-그럼 ②의 사본은 얼마나 오래 두어도 될까요. BDC Supplement v11-2026 3.3조는 외부 플랫폼에 데이터 프로덕트를 **"일시적으로 저장하거나 물리화할 수 있다"**고 하면서, 단서를 붙입니다. **"오직 성능 최적화 목적일 때"**입니다.
+그럼 ②의 사본은 얼마나 오래 두어도 될까요. BDC Supplement v11-2026 3.3조는 외부 플랫폼에 데이터 프로덕트를 "**일시적으로 저장하거나 물리화할 수 있다**"고 하면서, 단서를 붙입니다. "**오직 성능 최적화 목적일 때**"입니다.
 
 '일시'의 정의는 약관 어디에도 없습니다. 기간도, 횟수도, 용량 기준도 없습니다. 그래서 두 조건을 함께 봐야 합니다.
 
@@ -123,8 +123,8 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 
 제 데모는 이렇게 생겼었습니다. AI 에이전트가 도구로 S/4HANA 재고 조회 함수와 구매오더 생성 프로시저를 갖고 있고, 사용자가 승인해야만 생성 도구가 호출되도록 막아 두었습니다. 표준 OData API를 썼으니 문제없다고 생각했는데, 다시 읽어 보니 그렇지 않았습니다.
 
-- 표준 API를 쓴 것은 **"공개 API만 쓴다"는 조건(1.1항)**을 맞춘 것일 뿐입니다.
-- 2.2.2항은 **누가 호출하느냐**를 봅니다. 대상에는 완전 자율뿐 아니라 **반자율(semi-autonomous)**도 들어 있습니다. 사람이 승인하더라도 실행 주체가 에이전트의 도구라면 "승인받고 실행하는 반자율 AI"로 읽힐 수 있습니다.
+- 표준 API를 쓴 것은 **"공개 API만 쓴다"는 조건**(1.1항)을 맞춘 것일 뿐입니다.
+- 2.2.2항은 **누가 호출하느냐**를 봅니다. 대상에는 완전 자율뿐 아니라 **반자율**(semi-autonomous)도 들어 있습니다. 사람이 승인하더라도 실행 주체가 에이전트의 도구라면 "승인받고 실행하는 반자율 AI"로 읽힐 수 있습니다.
 - 재고 조회는 승인 없이 에이전트가 스스로 부르니 더 직접적입니다.
 
 고치는 방법은 어렵지 않습니다. **추천과 실행을 떼어 놓는 것**입니다.
@@ -158,7 +158,7 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 
 | 하려는 일 | 판정 | 근거 |
 |---|---|---|
-| BDC Connect로 조회·분석 | 열림 | 3.1조 (BDC Connect 앱은 BDC와 같은 리전) |
+| BDC Connect로 조회·분석 | 열림 | 3.1조 (BDC Connect 앱은 BDC와 같은 리전·하이퍼스케일러) |
 | BDC Connect 밖의 길(ETL·파일)로 반출 | 막힘 | 3.1조 |
 | 성능을 위한 일시 저장 | 조건부 | 3.3조 — '일시' 정의 없음 |
 | 학습용으로 잠시 저장 후 삭제 | 확인 필요 | '오직 성능 목적' 해석 |
@@ -188,14 +188,14 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 
 볼수록 SAP 데이터를 밖에서 쓸 길이 없어 보인다는 이야기를 자주 듣습니다. 하지만 표를 다시 보면 열린 칸이 생각보다 많습니다. 분석하고, 예측하고, 생성형 AI로 설명하고, 사람이 승인한 결정을 SAP에 되돌리는 것까지는 설계로 풀립니다. 막힌 칸은 대부분 "SAP 밖에 쌓아 두고 독립하기"에 몰려 있습니다. 그 선이 마음에 들지 않는다면, 그건 기술이 아니라 계약 협상의 영역입니다. 큰 고객이라면 학습 허용이나 보관 범위를 조건으로 협상해 볼 수 있습니다.
 
-이 글은 법률 자문이 아니며, 2026년 11월 29일 현재 공개된 문서를 제가 읽은 대로 정리한 것입니다. '확인 필요' 칸은 우리 계약과 SAP의 서면 답변으로 확정하세요.
+이 글은 법률 자문이 아니며, 2026년 12월 4일 현재 공개된 문서를 제가 읽은 대로 정리한 것입니다. '확인 필요' 칸은 우리 계약과 SAP의 서면 답변으로 확정하세요.
 
 **참고**
 
 - SAP, [SAP Business Data Cloud Supplement v11-2026](https://assets.cdn.sap.com/agreements/product-use-and-support-terms/cls/en/sap-business-data-cloud-supplement-english-v11-2026.pdf) (2026-11-02 게시) 1.8·1.10조, 3.1~3.6조
 - SAP, [SAP API Policy v.4.2026a](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf) 1.1·1.2·2.2.2항
 - SAP, [SAP Business Data Cloud Service Description Guide v10-2026](https://assets.cdn.sap.com/agreements/product-use-and-support-terms/service-description-guides/sap-business-data-cloud-service-description-guide-english-v10-2026.pdf) Table 2·3
-- SAP Help, [Provisioning SAP Business Data Cloud Connect](https://help.sap.com/docs/business-data-cloud/administering-sap-business-data-cloud/provisioning-sap-bdc-connect) (리전 조건, SAP Note 3699756)
+- SAP Help, [Provisioning SAP Business Data Cloud Connect](https://help.sap.com/docs/business-data-cloud/administering-sap-business-data-cloud/provisioning-sap-bdc-connect) (리전 조건, SAP KBA 3699756 v5)
 - Snowflake, [SAP BDC Zerocopy Connector 정식 출시 릴리스 노트](https://docs.snowflake.com/en/release-notes/2026/other/2026-05-04-Snowflake-SAP-zerocopy-integration) (2026-05-04)
 - Databricks Community, [Delta sharing speed](https://community.databricks.com/t5/data-engineering/delta-sharing-speed/m-p/82569/highlight/true)
 - Forrester, [SAP Is Attempting To Become The Gatekeeper Of Enterprise AI — CIOs Should Push Back](https://www.forrester.com/blogs/sap-is-attempting-to-become-the-gatekeeper-of-enterprise-ai-cios-should-push-back/)
