@@ -197,7 +197,7 @@ SAP 쪽에서 볼 수 있는 곳은 이렇습니다.
 - SAP Help, Premium Outbound Integration (사이징 예시·모니터링), Configure the Size of Your SAP Datasphere Tenant, Working With Existing Replication Flow Runs
 - SAP Learning, Working with Replication Flows
 - SAP Community, Replication Flow Blog Series Part 2 (POI)·Part 4 (Sizing), Understanding Capacity Unit Consumption in SAP BDC and SAP Datasphere
-- SAP KBA 3456481, 3600005, 3698760, 3783490, 3467070, 3476309, 3427972
+- SAP KBA 3456481, 3698760, 3783490, 3476309
 - SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption (테넌트 구성 화면의 CU 소비 확인 방법과 메모리 계산 예시)
 - SAP for Me, [Cloud Functional Usage](https://support.sap.com/content/s4m/help/reporting/solcap.html)
 - Snowflake, [Optimize Spend with the New Cost Management Interface](https://www.snowflake.com/en/blog/optimize-spend-new-cost-management-interface/) (2023-11)

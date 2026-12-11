@@ -32,7 +32,7 @@
     {"id": "kba_3583153", "title": "SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption", "kind": "web", "cited": "2026-12-04 조회",
      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3583153",
      "watch": "테넌트 구성 화면의 이번 달·지난달 CU 항목별 표시, 6시간 지연, 메모리 64GB당 시간당 2.28 CU 예시, Pricing Calculator 링크", "used_by": ["sap-bdc-data-movement-cost-2026"]},
-    {"id": "kba_cost_set", "title": "SAP KBA 3456481, 3600005, 3698760, 3783490, 3467070, 3476309, 3427972 — Replication/Transformation Flow·POI", "kind": "manual", "cited": "2026-12-01 기준(자료 인용)",
+    {"id": "kba_cost_set", "title": "SAP KBA 3456481, 3698760, 3783490, 3476309 — Replication/Transformation Flow·POI", "kind": "manual", "cited": "2026-12-01 기준(자료 인용)",
      "url": "https://me.sap.com/notes/3456481", "watch": "POI 월 한도 소진 메시지, Stop 후 재시작 시 재적재, Delta Capture·전체 재적재 동작, 로컬 테이블 원천 Initial+Delta 지원", "used_by": ["sap-bdc-data-movement-cost-2026"]},
 
     {"id": "help_poi", "title": "SAP Help — Premium Outbound Integration (SAP Datasphere)", "kind": "web", "cited": "사이징 예시·모니터링",
