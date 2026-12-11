@@ -13,7 +13,7 @@ draft: true
 
 두 번째 글에서 "보여 주기와 복사해 보내기는 80배 차이"라고 적었지만, 그건 나가는 길 하나만 본 숫자였습니다. 실제 견적에는 **들어올 때**와 **가공할 때**의 비용도 붙습니다. 이번 글은 데이터가 창고(ERP)에서 정문(BDC)을 지나 사무실(분석·AI 플랫폼)까지 가는 동안 어디서 어떤 미터가 도는지를 SAP 공개 요율로 계산해 본 기록입니다.
 
-> **2026년 12월 기준**입니다. CU 요율은 SAP가 공개한 BDC 서비스 설명 가이드(Service Description Guide, SDG v10-2026)의 표를 따랐습니다. SAP는 CU 단가를 공개하지 않고 견적으로만 안내하기 때문에, 이 글은 **원화 금액 대신 CU와 배수**로 적었습니다. 원화가 필요하면 글 끝의 표에 우리 계약의 CU 단가를 넣어 계산하세요. 계산은 예시이며, 실제 청구는 주문서와 계약이 우선합니다.
+> **2026년 12월 기준**입니다. CU 요율은 SAP가 공개한 BDC 서비스 설명 가이드(Service Description Guide, SDG v12-2026)의 표를 따랐습니다. SAP는 CU 단가를 공개하지 않고 견적으로만 안내하기 때문에, 이 글은 **원화 금액 대신 CU와 배수**로 적었습니다. 원화가 필요하면 글 끝의 표에 우리 계약의 CU 단가를 넣어 계산하세요. 계산은 예시이며, 실제 청구는 주문서와 계약이 우선합니다.
 
 ## 한 줄 요약 — 세 가지 배수
 
@@ -193,7 +193,7 @@ SAP 쪽에서 볼 수 있는 곳은 이렇습니다.
 
 **참고**
 
-- SAP, SAP Business Data Cloud Service Description Guide v10-2026 — 2.3.1·4.5·4.6·4.7조, Attachment A Table 2·3
+- SAP, SAP Business Data Cloud Service Description Guide v12-2026 — 2.3.1·4.5·4.6·4.7조, Attachment A Table 2·3
 - SAP Help, Premium Outbound Integration (사이징 예시·모니터링), Configure the Size of Your SAP Datasphere Tenant, Working With Existing Replication Flow Runs
 - SAP Learning, Working with Replication Flows
 - SAP Community, Replication Flow Blog Series Part 2 (POI)·Part 4 (Sizing), Understanding Capacity Unit Consumption in SAP BDC and SAP Datasphere

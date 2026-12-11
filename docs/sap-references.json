@@ -10,7 +10,7 @@
      "url": "https://assets.cdn.sap.com/agreements/product-use-and-support-terms/cls/en/sap-business-data-cloud-supplement-english-v11-2026.pdf",
      "watch": "1.8(데이터 프로덕트 정의, v7-2025는 1.13), 1.10(Derived Output), 3.1(BDC Connect로만 외부 제공), 3.2(생성형 AI 학습 금지), 3.3(일시 저장만·제3자 배포 금지), 3.4, 3.5(외부 플랫폼 적합성 고객 책임), 3.6(IP)",
      "used_by": ["sap-bdc-outbound-data-2026", "sap-data-usage-limits-2026"]},
-    {"id": "bdc_sdg", "title": "SAP Business Data Cloud Service Description Guide", "kind": "pdf_versioned", "cited": "v10-2026 (2026-10)",
+    {"id": "bdc_sdg", "title": "SAP Business Data Cloud Service Description Guide", "kind": "pdf_versioned", "cited": "v12-2026 (2026-12-08). 2.3.1·4.5·4.6·4.7조와 Table 2·3 요율은 v10-2026 (2026-10)과 같음",
      "url": "https://assets.cdn.sap.com/agreements/product-use-and-support-terms/service-description-guides/sap-business-data-cloud-service-description-guide-english-v10-2026.pdf",
      "watch": "Table 2(POI 20GB 블록 500/350/200/100/35, Data Integration 5GB·시간 0.784·월 200시간 포함, HANA 메모리 16GB·시간 0.570, 디스크 0.004, Object Store 1TB·시간 0.103, Spark 4GB·시간 0.149), Table 3(BDC Connect 요청 2,500건 0.055·리전 간 1GB 0.185·대상 플랫폼), 2.3.1(월 최고치 과금), 4.5(OData 호출 한도), 4.6(OpenSQL 메모리 1GB당 월 1GB), 4.7(SLT)",
      "used_by": ["sap-bdc-outbound-data-2026", "sap-data-usage-limits-2026", "sap-bdc-data-movement-cost-2026"]},
