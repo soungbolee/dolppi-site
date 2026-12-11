@@ -5,7 +5,7 @@ description: "ERP에서 BDC로 들여올 때, Transformation Flow로 가공할 �
 date: 2026-12-13T09:00:00+09:00
 category: data-integration
 tags: ["SAP", "BDC", "Datasphere", "Replication Flow", "Transformation Flow", "Premium Outbound Integration", "Capacity Unit", "데이터 연계 비용"]
-draft: true
+draft: false
 ---
 지금까지 세 편에 걸쳐 SAP 데이터가 지나가는 길을 따라왔습니다. [첫 글](/posts/sap-odp-rfc-block-2026/)에서는 뒷문(ODP-RFC)이 닫힌다는 이야기를, [두 번째 글](/posts/sap-bdc-outbound-data-2026/)에서는 정문인 BDC에서 밖으로 나가는 세 갈래 길을, [지난 글](/posts/sap-data-usage-limits-2026/)에서는 가져온 데이터를 어디까지 써도 되는지를 적었습니다.
 
