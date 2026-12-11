@@ -8,7 +8,7 @@ tags: ["SAP", "BDC", "BDC Connect", "Datasphere", "데이터 연계", "SAP 약�
 updated: 2026-11-30T12:00:00+09:00
 draft: false
 ---
-[지난 글](/posts/sap-odp-rfc-block-2026/)에서 SAP 데이터를 꺼내던 뒷문(ODP-RFC)이 연말에 닫히고, SAP가 권하는 정문은 **BDC(Business Data Cloud)** 라고 적었습니다. 그 글을 보고 가장 많이 받은 질문이 이것입니다.
+[지난 글](/posts/sap-odp-rfc-block-2026/)에서 SAP 데이터를 꺼내던 뒷문(ODP-RFC)이 닫히고 있고, SAP가 권하는 정문은 **BDC(Business Data Cloud)** 라고 적었습니다. 그 글을 보고 가장 많이 받은 질문이 이것입니다.
 
 "정문으로 들어온 건 알겠는데, 그 데이터를 우리 Snowflake(또는 Fabric, BigQuery)에서 쓰려면 어떻게 해요? 돈은 얼마나 들어요?"
 
@@ -162,7 +162,7 @@ BDC 쪽 요금은 **CU(Capacity Unit)** 라는 구독 포인트로 차감됩니�
 - SAP Help, [Premium Outbound Integration (SAP Datasphere)](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/4e9c6acb5d6a43fa9a6471837399e71c.html)
 - Microsoft Learn, Mirroring SAP (Preview)
 - 개인정보보호법 제28조의8(개인정보의 국외 이전), 개인정보보호위원회 국외이전 안내
-- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 연말에 닫힙니다](/posts/sap-odp-rfc-block-2026/), [SAP BDC 데이터 프로덕트, 관리형으로 충분할까 직접 만들어야 할까?](https://blog.aspn.co.kr/bdc-data-products-managed-vs-custom)
+- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 닫히고 있습니다](/posts/sap-odp-rfc-block-2026/), [SAP BDC 데이터 프로덕트, 관리형으로 충분할까 직접 만들어야 할까?](https://blog.aspn.co.kr/bdc-data-products-managed-vs-custom)
 
 ---
 

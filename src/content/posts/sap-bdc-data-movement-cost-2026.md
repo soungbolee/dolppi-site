@@ -202,7 +202,7 @@ SAP 쪽에서 볼 수 있는 곳은 이렇습니다.
 - SAP for Me, [Cloud Functional Usage](https://support.sap.com/content/s4m/help/reporting/solcap.html)
 - Snowflake, [Optimize Spend with the New Cost Management Interface](https://www.snowflake.com/en/blog/optimize-spend-new-cost-management-interface/) (2023-11)
 - SAP, [SAP Business Data Cloud 가격 안내](https://www.sap.com/sea/products/data-cloud/pricing.html) (CU 단가는 견적 요청 방식)
-- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 연말에 닫힙니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/), [가져온 SAP 데이터, 어디까지 써도 될까](/posts/sap-data-usage-limits-2026/)
+- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 닫히고 있습니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/), [가져온 SAP 데이터, 어디까지 써도 될까](/posts/sap-data-usage-limits-2026/)
 
 ---
 

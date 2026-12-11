@@ -8,7 +8,7 @@ tags: ["SAP", "BDC", "BDC Connect", "Snowflake", "SAP 약관", "SAP API Policy",
 updated: 2026-12-06T09:40:00+09:00
 draft: false
 ---
-[첫 글](/posts/sap-odp-rfc-block-2026/)에서는 SAP 데이터를 꺼내던 뒷문(ODP-RFC)이 연말에 닫힌다는 이야기를, [지난 글](/posts/sap-bdc-outbound-data-2026/)에서는 정문인 BDC에서 분석·AI 플랫폼까지 가는 세 갈래 길과 비용을 적었습니다. 두 글을 보고 받은 질문은 이제 한 단계 더 나아갔습니다.
+[첫 글](/posts/sap-odp-rfc-block-2026/)에서는 SAP 데이터를 꺼내던 뒷문(ODP-RFC)이 닫히고 있다는 이야기를, [지난 글](/posts/sap-bdc-outbound-data-2026/)에서는 정문인 BDC에서 분석·AI 플랫폼까지 가는 세 갈래 길과 비용을 적었습니다. 두 글을 보고 받은 질문은 이제 한 단계 더 나아갔습니다.
 
 "BDC Connect로 Snowflake에 가져왔다고 칩시다. 그다음엔 뭘 해도 되나요? 수요예측 모델을 만들고, 그 결과를 AI로 설명하고, 부족한 물량은 SAP에 바로 주문을 넣고 싶은데요."
 
@@ -205,7 +205,7 @@ BDC Connect의 '보여 주기'(zero-copy 공유)를 처음 접하면 "사무실�
 - Forrester, [SAP Is Attempting To Become The Gatekeeper Of Enterprise AI — CIOs Should Push Back](https://www.forrester.com/blogs/sap-is-attempting-to-become-the-gatekeeper-of-enterprise-ai-cios-should-push-back/)
 - Supply Chain Digital, [API Policy: Is Your Supply Chain Ecosystem SAP Compliant?](https://supplychaindigital.com/news/api-policy-is-your-supply-chain-ecosystem-sap-compliant) (DSAG 의장 코멘트)
 - SAPinsider, [SAP API Policy update — developers and partners](https://sapinsider.org/blogs/sap-api-policy-update-developers-partners/)
-- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 연말에 닫힙니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/), [SAP 데이터와 Snowflake로 재고 보충을 자동 추천할 수 있을까?](https://blog.aspn.co.kr/sap-snowflake-cortex-reorder-recommendation) (회사 블로그, 같은 재주문 데모)
+- 함께 읽기: [SAP 데이터를 꺼내던 뒷문이 닫히고 있습니다](/posts/sap-odp-rfc-block-2026/), [정문으로 들어온 SAP 데이터, 밖으로는 어떻게 보낼까](/posts/sap-bdc-outbound-data-2026/), [SAP 데이터와 Snowflake로 재고 보충을 자동 추천할 수 있을까?](https://blog.aspn.co.kr/sap-snowflake-cortex-reorder-recommendation) (회사 블로그, 같은 재주문 데모)
 
 ---
 
