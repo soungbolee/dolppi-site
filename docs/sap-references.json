@@ -35,6 +35,9 @@
     {"id": "kba_3783490", "title": "SAP KBA 3783490 — Datasphere - Delta Load in a Replication Flow works even when Delta Capture is switched off on the target table", "kind": "manual", "cited": "v3 (2026-07-27)",
      "url": "https://me.sap.com/notes/3783490", "watch": "대상 로컬 테이블 Delta Capture 꺼도 변경분 적재 됨, 원천 로컬 테이블은 Delta Capture 필수",
      "used_by": ["sap-bdc-data-movement-cost-2026"]},
+    {"id": "kba_3698760", "title": "SAP KBA 3698760 — /1DH/PUSH_CDS_DELTA job failure due to missing logging table. - SLT", "kind": "manual", "cited": "v2 (2026-02-25)",
+     "url": "https://me.sap.com/notes/3698760", "watch": "로깅 테이블 20억 행 초과 시 로깅 테이블·트리거 자동 삭제, 복구는 Stop → DHCDCMON 구독 해제 → 재시작",
+     "used_by": ["sap-bdc-data-movement-cost-2026"]},
 
     {"id": "help_poi", "title": "SAP Help — Premium Outbound Integration (SAP Datasphere)", "kind": "web", "cited": "2026-12-12 확인 (SAP-docs GitHub 원본): 사이징 예시·한도 초과 시 계속 실행·모니터링",
      "url": "https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/4e9c6acb5d6a43fa9a6471837399e71c.html", "watch": "300GB 최초 + 월 60GB → 첫 달 18블록·이후 3블록, 실행 시간·POI 블록 초과해도 실행 중 흐름은 계속 돌며 CU 소비, 모니터링 값 360일 누적·1시간 갱신",

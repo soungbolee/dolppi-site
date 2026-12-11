@@ -57,7 +57,7 @@ SAP 목적지(BDC)로 들어오는 흐름에는 반출 요금(POI)이 붙지 않
 
 **멈출 때 옵션 하나로 처음부터.** 운영에서 가장 비싼 실수는 흐름을 멈추는 옵션을 잘못 고르는 것입니다. Initial Only 흐름의 Stop과 변경분 흐름의 *Stop Run with Clean Up*은 실행 상태를 지우기 때문에, 다음 실행이 처음 전체 적재부터 다시 합니다. 실행 시간도, ERP 쪽 부하도 한꺼번에 늘어납니다. 반면 *Stop Run without Clean Up*은 멈춘 곳부터 이어 갑니다. 잠깐 멈출 때는 Pause나 *without Clean Up*을 쓰고, 이것을 운영 절차에 적어 두세요.
 
-**ERP 쪽 비용.** S/4HANA에서 변경분을 기록하는 트리거와 로깅 테이블, 배치 작업은 ERP 자원을 씁니다. CU는 아니지만, 흐름이 오래 멈춰 있으면 로깅 테이블이 계속 커지는 점은 기억해 두세요.
+**ERP 쪽 비용.** S/4HANA에서 변경분을 기록하는 트리거와 로깅 테이블, 배치 작업은 ERP 자원을 씁니다. CU는 아니지만, 흐름이 오래 멈춰 있으면 로깅 테이블이 계속 커지는 점은 기억해 두세요. 로깅 테이블이 20억 행을 넘으면 SAP가 로깅 테이블과 트리거를 자동으로 지우고, 그때는 흐름을 처음 전체 적재부터 다시 걸어야 합니다.
 
 ## ② 가공할 때 — 같은 로직, 다른 계산서
 
@@ -98,7 +98,7 @@ SAP 문서에 나온 사례로 계산해 보면 이렇습니다. **처음 300GB�
 
 첫 달이 평상 달의 다섯 배입니다. 요금표를 읽을 때 알아 둘 점이 셋 있습니다.
 
-- **블록은 차단선이 아니라 예산선입니다.** 한도를 넘어도 흐름은 멈추지 않고 CU를 더 씁니다. 모르는 사이에 넘을 수 있다는 뜻입니다.
+- **블록은 차단선이 아니라 예산선입니다.** 한도를 넘어도 흐름은 멈추지 않고 CU를 더 씁니다. 모르는 사이에 넘을 수 있다는 뜻입니다. 반대로 반출 블록을 하나도 배정하지 않으면 비 SAP 대상 흐름은 시작조차 되지 않습니다.
 - **달 중간에 늘렸다 줄여도 그달 최고치로 나갑니다**(SDG 2.3.1조). 블록 조정은 월 단위로 계획하세요.
 - **남은 블록은 다음 달로 넘어가지 않는 것으로 읽힙니다.** 문서 사례가 매달 새로 계산하는 방식이지만, 명시 문구는 SAP에 확인이 필요합니다.
 
@@ -194,12 +194,13 @@ SAP 쪽에서 볼 수 있는 곳은 이렇습니다.
 **참고**
 
 - SAP, SAP Business Data Cloud Service Description Guide v12-2026 — 2.3.1·4.5·4.6·4.7조, Attachment A Table 2·3
-- SAP Help, [Premium Outbound Integration](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/4e9c6acb5d6a43fa9a6471837399e71c.html) (사이징 예시, 한도를 넘어도 실행 중인 흐름은 계속 돌며 CU를 씀, 모니터링)
+- SAP Help, [Premium Outbound Integration](https://help.sap.com/docs/SAP_DATASPHERE/c8a54ee704e94e15926551293243fd1d/4e9c6acb5d6a43fa9a6471837399e71c.html) (최소 1블록 배정 필요, 사이징 예시, 한도를 넘어도 실행 중인 흐름은 계속 돌며 CU를 씀, 모니터링)
 - SAP Help, [Working With Existing Replication Flow Runs](https://help.sap.com/docs/SAP_DATASPHERE/be5967d099974c69b77f4549425ca4c0/da62e1ee746448e8bc043e1be4377cbe.html) (Pause, Stop Run with/without Clean Up)
 - SAP Help, Configure the Size of Your SAP Datasphere Tenant
 - SAP Learning, Working with Replication Flows
 - SAP Community, Replication Flow Blog Series Part 2 (POI)·Part 4 (Sizing), Understanding Capacity Unit Consumption in SAP BDC and SAP Datasphere
 - SAP KBA 3783490 v3 (2026-07-27) — Delta Load in a Replication Flow works even when Delta Capture is switched off on the target table (원천 로컬 테이블은 Delta Capture 필수)
+- SAP KBA 3698760 v2 (2026-02-25) — /1DH/PUSH_CDS_DELTA job failure due to missing logging table (로깅 테이블 20억 행 초과 시 자동 삭제)
 - SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption (테넌트 구성 화면의 CU 소비 확인 방법과 메모리 계산 예시)
 - SAP for Me, [Cloud Functional Usage](https://support.sap.com/content/s4m/help/reporting/solcap.html)
 - Snowflake, [Optimize Spend with the New Cost Management Interface](https://www.snowflake.com/en/blog/optimize-spend-new-cost-management-interface/) (2023-11)
