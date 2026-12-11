@@ -32,7 +32,7 @@
     {"id": "kba_3583153", "title": "SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption", "kind": "web", "cited": "2026-12-04 조회",
      "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3583153",
      "watch": "테넌트 구성 화면의 이번 달·지난달 CU 항목별 표시, 6시간 지연, 메모리 64GB당 시간당 2.28 CU 예시, Pricing Calculator 링크", "used_by": ["sap-bdc-data-movement-cost-2026"]},
-    {"id": "kba_3783490", "title": "SAP KBA 3783490 — Datasphere - Delta Load in a Replication Flow works even when Delta Capture is switched off on the target table", "kind": "manual", "cited": "2026-12-12 공개 요약 확인 (판 번호 미확인)",
+    {"id": "kba_3783490", "title": "SAP KBA 3783490 — Datasphere - Delta Load in a Replication Flow works even when Delta Capture is switched off on the target table", "kind": "manual", "cited": "v3 (2026-07-27)",
      "url": "https://me.sap.com/notes/3783490", "watch": "대상 로컬 테이블 Delta Capture 꺼도 변경분 적재 됨, 원천 로컬 테이블은 Delta Capture 필수",
      "used_by": ["sap-bdc-data-movement-cost-2026"]},
 

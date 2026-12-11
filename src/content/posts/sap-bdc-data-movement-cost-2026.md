@@ -199,7 +199,7 @@ SAP 쪽에서 볼 수 있는 곳은 이렇습니다.
 - SAP Help, Configure the Size of Your SAP Datasphere Tenant
 - SAP Learning, Working with Replication Flows
 - SAP Community, Replication Flow Blog Series Part 2 (POI)·Part 4 (Sizing), Understanding Capacity Unit Consumption in SAP BDC and SAP Datasphere
-- SAP KBA 3783490 — Delta Load in a Replication Flow works even when Delta Capture is switched off on the target table (원천 로컬 테이블은 Delta Capture 필수)
+- SAP KBA 3783490 v3 (2026-07-27) — Delta Load in a Replication Flow works even when Delta Capture is switched off on the target table (원천 로컬 테이블은 Delta Capture 필수)
 - SAP KBA 3583153 — SAP Datasphere Capacity Unit Consumption (테넌트 구성 화면의 CU 소비 확인 방법과 메모리 계산 예시)
 - SAP for Me, [Cloud Functional Usage](https://support.sap.com/content/s4m/help/reporting/solcap.html)
 - Snowflake, [Optimize Spend with the New Cost Management Interface](https://www.snowflake.com/en/blog/optimize-spend-new-cost-management-interface/) (2023-11)
