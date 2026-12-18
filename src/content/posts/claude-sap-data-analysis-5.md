@@ -95,13 +95,60 @@ S/4HANA Public Cloud의 내장 분석, 회사가 SAP Analytics Cloud를 쓰고 �
 
 카탈로그는 처음부터 "미리 정해 둔 질문"이라 사본과 궁합이 좋습니다. 매일 묻는 질문 대부분은 하루 전 숫자로도 업무에 지장이 없었습니다. 진짜 실시간이 필요한 질문은 생각보다 적고, 통행료는 그 소수에만 내면 됩니다.
 
-## SAP에 물어볼 질문
+## SAP에 보낼 질의서 — 가져다 쓰셔도 됩니다
 
-결국 서면으로 확인할 것은 세 가지로 좁혀집니다.
+결국 답은 SAP의 확인에서 나옵니다. 그런데 "데이터를 꺼내도 되나요"라고 물으면 "정책을 따르십시오"라는 답이 돌아오기 쉽습니다. 답을 받으려면 **우리 구성을 구체적으로 적고, 질문을 좁히고, 어떤 형태로 답해 달라는지까지** 적어야 합니다. 이 연재를 쓰며 정리한 질문을 양식으로 묶었습니다. 필요한 분은 빈칸을 채워 SAP 계정 담당을 통해 보내시면 됩니다.
 
-1. 카탈로그 항목에 맞춘 **집계값을 정해진 일정에 고정 프로그램으로 꺼내는 것**이 2.2.2항 (b)의 "체계적·대규모 추출"에 해당하는가.
-2. **사람이 누르고 고정 질의가 도는 화면**(질의 콘솔의 실행 버튼 같은 것)은 2.2.2항 (a)의 대상인가.
-3. BTP에 올린 자체 MCP 서버를 **SAP Integration Suite 뒤에 두면** 승인된 경로로 보는가.
+몇 가지만 미리 적어 둡니다.
+
+- 이 양식은 **법률 자문이 아닙니다.** 실제 문구와 계약 반영은 회사 법무와 함께 정하세요.
+- **협상력이 있을 때** 보내는 것이 좋습니다. 계약 갱신, RISE 전환, 신규 구독 시점입니다.
+- 영업 담당의 이메일보다 **근거 문서와 판을 적은 공식 회신**, 더 좋게는 **주문서·계약 부속서의 조항**이 힘이 있습니다.
+- SAP 파트너와 함께 파트너 채널로 올리거나, 같은 고민을 가진 회사들이 사용자 그룹을 통해 모아 묻는 것도 방법입니다.
+
+### 1. 우리 구성
+
+| 항목 | 적을 내용 (예시) |
+|---|---|
+| 대상 시스템 | 예: ECC 6.0 EhP6 온프레미스 / S/4HANA 2025 온프레미스 / S/4HANA Cloud Public Edition |
+| 꺼내는 방식 | 예: 고객 네임스페이스 ABAP 함수모듈 + HTTP 서비스 / ODP over OData / 공개 OData API / SAP Integration Suite iFlow |
+| 주기와 양 | 예: 하루 1회, 정해진 일정, 업무 영역별 집계값 수천 행 (원시 전표 행 아님) |
+| 꺼낸 데이터의 위치 | 예: 사내 DB / 클라우드 데이터 플랫폼 |
+| 목적 | 예: 사내 경영 분석, 자연어 질의(AI) |
+| AI의 관여 방식 | 예: AI는 사본만 조회하고 SAP API를 직접 호출하지 않음 / AI가 MCP 서버를 통해 SAP OData를 실시간 호출함 |
+| 사용자 권한 처리 | 예: 사용자 신원을 SAP까지 전달하고 CDS 데이터 권한 적용 / 사본 쪽에서 회사코드별로 범위 제한 |
+| 기준 문서 | SAP API Policy v.4.2026a, SAP Note 3255746(v12) — 질의 시점의 최신 판으로 고쳐 적기 |
+
+### 2. 질문
+
+1. **정기 반출.** 위 방식으로 업무 영역별 집계값을 정해진 일정에 고정 프로그램으로 꺼내는 것이 API Policy 2.2.2항 (b)의 "체계적·대규모 추출·복제"에 해당합니까? 해당한다면 허용되는 조건(빈도·양·형태)이나 대신 써야 할 경로는 무엇입니까?
+2. **사람이 실행하는 고정 질의.** 사용자가 화면에서 직접 실행하고 미리 정해 둔 조회만 도는 앱은 2.2.2항 (a)의 "(반)자율·생성형 AI와의 연동"에 해당합니까?
+3. **AI 실시간 조회의 경로.** BTP에 올린 고객 자체 MCP 서버를 SAP Integration Suite(MCP Gateway·API Management) 뒤에 두면, 2.2.2항이 말하는 SAP가 승인한 아키텍처로 봅니까? 아니라면 승인된 경로는 무엇입니까?
+4. **Integration Suite를 통한 반출.** Integration Suite iFlow로 ODP over OData나 고객 자체 ABAP을 정기 호출해 데이터를 외부로 보내는 것은 2.2.2항 (b)의 대상입니까?
+5. **ODP-RFC.** SAP Note 3255746에서 말하는 ODP-RFC 사용 제한이 SAP 제품(Integration Suite, Data Services 등)을 거치는 경우에도 적용됩니까?
+6. **라이선스.** 위 구성이 디지털 액세스(간접 사용) 과금이나 추가 라이선스의 대상입니까?
+7. **우선순위와 유예.** 우리 계약과 API Policy가 다를 때 무엇이 우선합니까? 이번에 확인받은 구성은 이후 정책이 바뀌어도 일정 기간(예: S/4HANA 전환 완료 시점까지) 유지될 수 있습니까?
+
+### 3. 요청하는 회신 형태
+
+- 근거로 삼은 문서와 판(API Policy, 해당 SAP Note)을 명시한 **서면 회신**
+- 허용된다면 그 범위와 조건, 허용되지 않는다면 대신 쓸 경로
+- 가능하다면 확인된 구성과 유예 기간을 **주문서 또는 계약 부속서에 반영**
+
+<details>
+<summary>English version of the questions</summary>
+
+1. **Scheduled extraction.** Does extracting aggregated business data on a fixed schedule with a fixed program, as described above, fall under "systematic or large-scale extraction or replication" in Section 2.2.2(b) of the SAP API Policy? If so, under what conditions (frequency, volume, form) is it permitted, or which path should be used instead?
+2. **Fixed queries run by users.** Does an application in which users manually trigger only predefined queries fall under Section 2.2.2(a), integration with (semi-)autonomous or generative AI systems?
+3. **Path for real-time AI queries.** If a customer-built MCP server on SAP BTP is placed behind SAP Integration Suite (MCP Gateway / API Management), is it considered an SAP-approved architecture under Section 2.2.2? If not, what is the approved path?
+4. **Extraction via Integration Suite.** Is scheduled extraction to external systems through Integration Suite iFlows calling ODP over OData or customer ABAP subject to Section 2.2.2(b)?
+5. **ODP-RFC.** Do the restrictions on ODP-RFC in SAP Note 3255746 also apply when ODP-RFC is used through SAP products such as Integration Suite or Data Services?
+6. **Licensing.** Is the configuration above subject to Digital Access (indirect use) charges or additional licenses?
+7. **Precedence and grandfathering.** If our contract and the API Policy differ, which prevails? Can the configuration confirmed here remain permitted for a defined period (e.g., until our S/4HANA migration is complete) regardless of later policy changes?
+
+Please reply in writing, citing the documents and versions relied upon (API Policy, relevant SAP Notes), and, where possible, reflect the confirmed configuration and grandfathering period in our order form or a contract addendum.
+
+</details>
 
 ## 시작 전 체크리스트
 
@@ -111,7 +158,7 @@ S/4HANA Public Cloud의 내장 분석, 회사가 SAP Analytics Cloud를 쓰고 �
 - [ ] 원시 행이 아니라 용도에 맞춘 집계값만 꺼내는가
 - [ ] 사본 쪽에서 사용자별 범위를 어떻게 지킬지 정했는가
 - [ ] 이미 내고 있는 SAP 구독(Integration Suite, BTP 크레딧, SAC 등)으로 쓸 수 있는 것이 있는지 확인했는가
-- [ ] 위 세 질문을 SAP에 서면으로 물었는가
+- [ ] 위 질의서로 우리 구성을 SAP에 서면으로 물었는가
 
 ---
 
