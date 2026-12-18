@@ -71,6 +71,8 @@
     {"id": "news_sap_anthropic", "title": "SAP News — SAP and Anthropic to bring Claude to SAP Business AI platform", "kind": "web", "cited": "2026-05",
      "url": "https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/", "watch": "Claude 통합의 실제 제공 여부(발표 당시 계획)", "used_by": ["claude-sap-data-analysis-1", "claude-sap-data-analysis-3"]},
     {"id": "community_erp6_maintenance", "title": "SAP Community — Maintenance timelines for SAP ERP 6.0", "kind": "web", "cited": "2022-09-20 게시, 2026-12-18 확인",
-     "url": "https://blogs.sap.com/2022/09/20/maintenance-timelines-for-sap-erp-6.0/", "watch": "EhP 6~8 표준 유지보수 2027-12-31, 선택형 연장 2030-12-31", "used_by": ["claude-sap-data-analysis-4"]}
+     "url": "https://blogs.sap.com/2022/09/20/maintenance-timelines-for-sap-erp-6.0/", "watch": "EhP 6~8 표준 유지보수 2027-12-31, 선택형 연장 2030-12-31", "used_by": ["claude-sap-data-analysis-4"]},
+    {"id": "news_teched_2026", "title": "SAP News — SAP TechEd: Developers, You Can Build the Autonomous Enterprise", "kind": "web", "cited": "2026-10-28 게시, 2026-12-19 확인",
+     "url": "https://news.sap.com/2026/10/sap-teched-developers-you-can-build-autonomous-enterprise/", "watch": "Joule Work의 Claude Cowork 기본 연결, agent gateway 정식 제공, SAP Enterprise AI Gateway 제공 시기", "used_by": ["claude-sap-data-analysis-1"]}
   ]
 }

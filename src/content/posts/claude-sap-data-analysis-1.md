@@ -20,7 +20,7 @@ draft: true
 
 클로드는 혼자서 회사 ERP를 들여다볼 수 없습니다. 길을 놓아 줘야 합니다. 그 길이 **MCP**(Model Context Protocol)입니다. AI가 외부 시스템의 기능을 "도구"로 불러 쓰게 하는 공개 표준이고, 클로드에서는 이것을 **커넥터**라는 이름으로 붙입니다.
 
-2026년 11월 기준으로 claude.ai와 클로드 데스크톱에서는 원격 MCP 서버를 사용자 지정 커넥터로 추가할 수 있습니다. 무료 요금제는 사용자 지정 커넥터를 1개까지 쓸 수 있고, Pro·Max는 본인이 직접 추가합니다. 팀·엔터프라이즈 요금제에서는 관리자가 조직에 추가하고, 구성원이 각자 연결해 켜는 방식입니다.
+2026년 12월 기준으로 claude.ai와 클로드 데스크톱에서는 원격 MCP 서버를 사용자 지정 커넥터로 추가할 수 있습니다. 무료 요금제는 사용자 지정 커넥터를 1개까지 쓸 수 있고, Pro·Max·Ultra는 본인이 직접 추가합니다. 팀·엔터프라이즈 요금제에서는 조직 관리자(팀은 소유자)가 조직에 추가하고, 구성원이 각자 연결해 켜는 방식입니다. 한 번 추가한 커넥터는 웹·데스크톱·모바일 어디서든 같은 연결로 쓸 수 있습니다.
 
 ![클로드가 SAP 데이터를 읽는 길](/img/d01-1_claude_sap_architecture.png)
 *클로드가 SAP 데이터를 읽는 길*
@@ -44,7 +44,7 @@ draft: true
 - 로그인 화면에서 고를 수 있는 로그인 경로가 여러 개였는데, ERP와 신뢰가 맺어진 경로로 로그인해야만 내 권한으로 조회가 됐습니다.
 - 로그인 토큰은 한 시간 정도면 만료됩니다. 갱신 토큰을 켜 두지 않으면 대화 도중에 갑자기 조회가 실패합니다.
 
-**4. 커넥터 추가하고 켜기.** 클로드의 **사용자 지정(Customize) › 커넥터** 메뉴에서 서버 주소를 넣고, 대화창에서 그 커넥터를 켜면 준비가 끝납니다.
+**4. 커넥터 추가하고 켜기.** 클로드 설정의 **커넥터** 화면(2026년 12월 한국어 화면에서는 **설정 › 플러그인**)에서 사용자 지정 커넥터를 추가해 서버 주소를 넣고, 대화창에서 그 커넥터를 켜면 준비가 끝납니다.
 
 ## 첫 질문 다섯 개 — 이렇게 물었다
 
@@ -81,9 +81,15 @@ draft: true
 2. **집계는 서버에서.** 클로드에게 계산을 떠넘기지 않습니다.
 3. **가릴 것은 가리고, 기록은 남기기.** 거래처명 같은 식별자는 정책에 따라 가리고, 누가 어떤 도구로 무엇을 조회했는지 남깁니다. 운영에서 필요한 일은 [AI PoC는 성공했는데, 왜 운영 단계에서 막힐까?](https://blog.aspn.co.kr/mcp-server-operations-credentials-audit-masking)에서 다뤘습니다.
 
-## 2026년 11월 기준, SAP 쪽 흐름
+## 2026년 12월 기준, SAP 쪽 흐름
 
-SAP도 같은 방향으로 움직이고 있습니다. SAP는 2025년 11월 TechEd에서 MCP 지원 확대를 발표했고, 2026년 Sapphire에서는 Anthropic과의 파트너십을 발표해 클로드를 SAP Business AI 플랫폼과 Joule의 확장으로 가져오겠다고 밝혔습니다. 다만 발표 당시 이 통합은 계획으로 소개되었으니, 실제로 어떤 기능이 언제 제공되는지는 SAP 공지를 직접 확인하는 것이 좋습니다.
+SAP도 같은 방향으로 움직이고 있습니다. 시간 순으로 적으면 이렇습니다.
+
+- **2025년 11월 TechEd** — MCP 지원 확대를 발표했습니다.
+- **2026년 5월 Sapphire** — Anthropic과의 파트너십을 발표해 클로드를 SAP Business AI 플랫폼과 Joule의 확장으로 가져오겠다고 밝혔습니다. 발표문은 이것을 계획으로 소개했고, 12월에 다시 확인했을 때도 제공 시기는 적혀 있지 않았습니다.
+- **2026년 10월 TechEd** — SAP는 Joule Work가 SAP 애플리케이션과 함께 Office 365, Claude Cowork, Glean, ServiceNow에 기본으로 연결된다고 발표했습니다. 에이전트 연결을 관리하는 agent gateway를 정식 제공한다고 밝혔고, SAP Integration Suite 위에 만든 SAP Enterprise AI Gateway도 새로 발표했습니다.
+
+정리하면, SAP는 클로드를 SAP 안으로 들이는 길과 SAP가 관리하는 관문(gateway)을 함께 넓히고 있습니다. 다만 각 기능이 우리 계약과 지역에서 언제, 어떤 조건으로 제공되는지는 SAP 공지를 직접 확인하는 것이 좋습니다.
 
 그래서 당분간은 두 길이 함께 갈 것으로 봅니다. SAP가 제공하는 표준 경로가 넓어지는 동안, 이 글처럼 필요한 CDS 뷰를 직접 MCP 서버로 감싸 클로드에 붙이는 방법도 계속 쓸모가 있습니다.
 
@@ -104,8 +110,10 @@ SAP도 같은 방향으로 움직이고 있습니다. SAP는 2025년 11월 TechE
 
 **참고**
 
-- Claude Help Center, [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) (2026-11 확인)
-- Model Context Protocol, [Specification (2026-07-28)](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-11 확인)
+- Claude Help Center, [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) (2026-12 확인)
+- Model Context Protocol, [Specification (2026-07-28)](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-12 확인, 최신 판)
+- SAP News, [SAP and Anthropic to Bring Claude to SAP Business AI Platform](https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/) (2026-05-12, 2026-12 확인)
+- SAP News, [SAP TechEd: Developers, You Can Build the Autonomous Enterprise](https://news.sap.com/2026/10/sap-teched-developers-you-can-build-autonomous-enterprise/) (2026-10-28, 2026-12 확인)
 - SAPinsider, [How Anthropic's Claude Extends SAP Joule with Agentic AI on Business AI Platform](https://sapinsider.org/sap-joule-claude-mcp-agentic-enterprise/) (2026-05-20)
 
 ---
