@@ -16,7 +16,7 @@
      "used_by": ["sap-bdc-outbound-data-2026", "sap-data-usage-limits-2026", "sap-bdc-data-movement-cost-2026"]},
 
     {"id": "note_3255746", "title": "SAP Note 3255746 — Unpermitted usage of ODP Data Replication APIs", "kind": "manual", "cited": "v12 (2026-06-09)",
-     "url": "https://me.sap.com/notes/3255746", "watch": "ODP-RFC 외부 사용 금지, 임시 허용 종료 시점", "used_by": ["sap-odp-rfc-block-2026"]},
+     "url": "https://me.sap.com/notes/3255746", "watch": "ODP-RFC 외부 사용 금지, 임시 허용 종료 시점", "used_by": ["sap-odp-rfc-block-2026", "claude-sap-data-analysis-4"]},
     {"id": "note_3731818", "title": "SAP Note 3731818 — Temporary suspension for automated assessment of subscriber types", "kind": "manual", "cited": "v8 (2026-11-30)",
      "url": "https://me.sap.com/notes/3731818", "watch": "임시 허용(구독자 유형 자동 판정 유예) 만료일 — v8은 2027-12-31(v4는 2026년 말), 만료 뒤 예외 없이 강제하는 후속 노트 예정", "used_by": ["sap-odp-rfc-block-2026"]},
     {"id": "note_3748819", "title": "SAP Security Note 3748819 — [CVE-2026-44754] Missing caller identification check-in for ODP Data Replication APIs", "kind": "manual", "cited": "v7 (2026-06-09)",
@@ -69,6 +69,8 @@
     {"id": "news_bdc_autonomous", "title": "SAP News — SAP BDC and the Autonomous Enterprise", "kind": "web", "cited": "2026-05-13",
      "url": "https://news.sap.com/2026/05/sap-bdc-accelerate-autonomous-enterprise/", "watch": "BDC Connect 파트너(Snowflake·Databricks·BigQuery·Fabric·Athena)와 제공 시기", "used_by": ["sap-bdc-outbound-data-2026"]},
     {"id": "news_sap_anthropic", "title": "SAP News — SAP and Anthropic to bring Claude to SAP Business AI platform", "kind": "web", "cited": "2026-05",
-     "url": "https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/", "watch": "Claude 통합의 실제 제공 여부(발표 당시 계획)", "used_by": ["claude-sap-data-analysis-1", "claude-sap-data-analysis-3"]}
+     "url": "https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/", "watch": "Claude 통합의 실제 제공 여부(발표 당시 계획)", "used_by": ["claude-sap-data-analysis-1", "claude-sap-data-analysis-3"]},
+    {"id": "community_erp6_maintenance", "title": "SAP Community — Maintenance timelines for SAP ERP 6.0", "kind": "web", "cited": "2022-09-20 게시, 2026-12-18 확인",
+     "url": "https://blogs.sap.com/2022/09/20/maintenance-timelines-for-sap-erp-6.0/", "watch": "EhP 6~8 표준 유지보수 2027-12-31, 선택형 연장 2030-12-31", "used_by": ["claude-sap-data-analysis-4"]}
   ]
 }
