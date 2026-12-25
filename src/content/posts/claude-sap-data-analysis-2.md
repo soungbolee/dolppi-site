@@ -7,7 +7,7 @@ category: ai-agent
 tags: ["클로드", "Claude", "SAP", "자연어 질의", "질의 카탈로그", "MCP", "AI 데이터 분석"]
 series: "클로드로 SAP 데이터 분석하기"
 seriesOrder: 2
-draft: true
+draft: false
 ---
 > **먼저 읽어 주세요 — SAP 확인이 우선입니다.** 이 연재는 테스트 환경에서 직접 붙여 본 기록입니다. SAP API Policy(v.4.2026a)는 AI 에이전트가 SAP API를 부르는 구성과 우회 경로에 제한을 두고 있고, 어떤 구성이 허용되는지는 시스템·계약·연결 방식에 따라 해석이 달라질 수 있습니다. 이 글의 구성을 운영 환경에 가져가기 전에는 **우리 계약과 구성을 SAP에 서면으로 확인하고, 그 결과를 이 글보다 우선**해 주세요. 정책의 배경은 [ODP-RFC 글](/posts/sap-odp-rfc-block-2026/)에 정리했습니다.
 
