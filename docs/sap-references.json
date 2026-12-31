@@ -1,6 +1,6 @@
 {
   "_설명": "dolppi.com 글이 근거로 쓰는 SAP 문서 목록. 사용자 PC의 sap자료/sources.json 과 같은 필드(kind, url, watch, used_by)를 씀. used_by 는 글 파일명(src/content/posts/<slug>.md). cited 는 글에 적은 판·날짜. tools/check_sap_refs.py 가 글과 이 목록이 맞는지 점검함.",
-  "updated": "2026-12-12",
+  "updated": "2027-01-01",
   "items": [
     {"id": "sap_api_policy", "title": "SAP API Policy", "kind": "pdf_versioned", "cited": "v.4.2026a (2026-04-25)",
      "url": "https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf",
@@ -73,6 +73,16 @@
     {"id": "community_erp6_maintenance", "title": "SAP Community — Maintenance timelines for SAP ERP 6.0", "kind": "web", "cited": "2022-09-20 게시, 2026-12-18 확인",
      "url": "https://blogs.sap.com/2022/09/20/maintenance-timelines-for-sap-erp-6.0/", "watch": "EhP 6~8 표준 유지보수 2027-12-31, 선택형 연장 2030-12-31", "used_by": ["claude-sap-data-analysis-4"]},
     {"id": "news_teched_2026", "title": "SAP News — SAP TechEd: Developers, You Can Build the Autonomous Enterprise", "kind": "web", "cited": "2026-10-28 게시, 2026-12-19 확인",
-     "url": "https://news.sap.com/2026/10/sap-teched-developers-you-can-build-autonomous-enterprise/", "watch": "Joule Work의 Claude Cowork 기본 연결, agent gateway 정식 제공, SAP Enterprise AI Gateway 제공 시기", "used_by": ["claude-sap-data-analysis-1"]}
+     "url": "https://news.sap.com/2026/10/sap-teched-developers-you-can-build-autonomous-enterprise/", "watch": "Joule Work의 Claude Cowork 기본 연결, agent gateway 정식 제공, SAP Enterprise AI Gateway 제공 시기", "used_by": ["claude-sap-data-analysis-1"]},
+    {"id": "learning_bdc_data_products", "title": "SAP Learning — Describing Data Products", "kind": "web", "cited": "2027-01-01 확인",
+     "url": "https://learning.sap.com/courses/introducing-sap-business-data-cloud/describing-data-products", "watch": "데이터 프로덕트 메타데이터에 뜻·사용 규칙·연관 관계 포함", "used_by": ["dynamic-ontology-1-do-we-need-it"]},
+    {"id": "learning_bdc_foundation_services", "title": "SAP Learning — Explaining Foundation Services and Data Products", "kind": "web", "cited": "2027-01-01 확인",
+     "url": "https://learning.sap.com/courses/introducing-sap-business-data-cloud-br/explaining-foundation-services-and-data-products", "watch": "추가 필드는 데이터 프로덕트로 들어오지만 SAP 제공 데이터 모델은 무시, 고객이 모델을 따로 만들어야 함", "used_by": ["dynamic-ontology-1-do-we-need-it"]},
+    {"id": "sap_blog_meaningful_data", "title": "SAP — Three ways to deliver more meaningful data to AI agents", "kind": "web", "cited": "2027-01-01 검색 결과로 확인(원문은 열리지 않음)",
+     "url": "https://www.sap.com/blogs/three-ways-to-deliver-more-meaningful-data-to-ai-agents", "watch": "SAP 관리 데이터 프로덕트는 출발점, 회사별 정의는 고객 데이터 프로덕트에", "used_by": ["dynamic-ontology-1-do-we-need-it"]},
+    {"id": "arch_ontology_manager", "title": "SAP Architecture Center — Ontology Manager", "kind": "web", "cited": "2027-01-01 확인",
+     "url": "https://architecture.learning.sap.com/docs/ref-arch/e15602", "watch": "데이터 프로덕트 위에 개념·관계·제약 규칙·매핑을 정의, 출시 상태 표시 없음", "used_by": ["dynamic-ontology-1-do-we-need-it"]},
+    {"id": "hana_kg_named_graphs", "title": "SAP Help — DEFAULT Graph and Named Graphs", "kind": "web", "cited": "2026-12-31 검색 결과로 확인",
+     "url": "https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-knowledge-graph-guide/default-graph-and-named-graphs", "watch": "권한은 이름 붙인 그래프 단위", "used_by": ["dynamic-ontology-1-do-we-need-it"]}
   ]
 }
