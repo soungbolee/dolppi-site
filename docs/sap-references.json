@@ -2,6 +2,9 @@
   "_설명": "dolppi.com 글이 근거로 쓰는 SAP 문서 목록. 사용자 PC의 sap자료/sources.json 과 같은 필드(kind, url, watch, used_by)를 씀. used_by 는 글 파일명(src/content/posts/<slug>.md). cited 는 글에 적은 판·날짜. tools/check_sap_refs.py 가 글과 이 목록이 맞는지 점검함.",
   "updated": "2027-01-01",
   "items": [
+    {"id": "sap_ai_units", "title": "SAP — AI Units", "kind": "web", "cited": "2027-01-01 확인",
+     "url": "https://www.sap.com/products/artificial-intelligence/ai-units.html",
+     "watch": "판매 단위 연 100개 묶음, 계약 기간 1~3년", "used_by": ["claude-sap-data-analysis-3"]},
     {"id": "sap_ai_pricing", "title": "SAP Business AI — Pricing", "kind": "web", "cited": "2027-01-01 확인",
      "url": "https://www.sap.com/products/artificial-intelligence/pricing.html",
      "watch": "기본 Joule은 클라우드 구독에 포함, SAP 제공 에이전트는 AI Units, 커스텀 에이전트는 만들기 무료·운영은 BTP 사용량 과금(2026년 말까지 무료 프로모션이 끝난 뒤의 요율)", "used_by": ["claude-sap-data-analysis-3"]},
