@@ -2,6 +2,9 @@
   "_설명": "dolppi.com 글이 근거로 쓰는 SAP 문서 목록. 사용자 PC의 sap자료/sources.json 과 같은 필드(kind, url, watch, used_by)를 씀. used_by 는 글 파일명(src/content/posts/<slug>.md). cited 는 글에 적은 판·날짜. tools/check_sap_refs.py 가 글과 이 목록이 맞는지 점검함.",
   "updated": "2027-01-01",
   "items": [
+    {"id": "sap_learning_ai_commercial", "title": "SAP Learning — Identifying Key Updates to the AI Commercial Model", "kind": "web", "cited": "2027-01-01 확인",
+     "url": "https://learning.sap.com/courses/positioning-ai-in-the-autonomous-enterprise-1/identifying-key-updates-to-the-ai-commercial-model_f065a4e7-5012-4a1a-9141-0088705bf8f4",
+     "watch": "SAP 제공 에이전트는 AI Units 차감, 직접 만든 에이전트 운영은 BTPEA·CPEA 사용량 과금, 신규 고객 Try & Buy(AI Units 500개·12개월), 무료 운영 프로모션 종료일(자료마다 2026-12-31 또는 2027-03-31)", "used_by": ["claude-sap-data-analysis-3"]},
     {"id": "sap_ai_units", "title": "SAP — AI Units", "kind": "web", "cited": "2027-01-01 확인",
      "url": "https://www.sap.com/products/artificial-intelligence/ai-units.html",
      "watch": "판매 단위 연 100개 묶음, 계약 기간 1~3년", "used_by": ["claude-sap-data-analysis-3"]},

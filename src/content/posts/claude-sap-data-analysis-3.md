@@ -121,8 +121,8 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 
 기술보다 계약에서 출발선이 다릅니다. 2027년 1월에 확인한 SAP 안내를 기준으로 적으면 이렇습니다.
 
-- **Joule 쪽**은 BTP 계약이 있어야 하고, SAP가 제공하는 Joule 에이전트까지 함께 쓰려면 최소한의 AI Units 구독(연 100개 묶음)이 필요합니다. 얼마나 쓸지 모르는 단계에서는 이 최소 단위부터가 부담일 수 있습니다.
-- **클로드 쪽**은 제 구성이라면 MCP 서버를 올릴 BTP(Cloud Foundry) 사용료와 클로드 구독이면 됩니다. 이 구성 자체에는 SAP의 AI 라이선스가 필요하지 않았습니다.
+- **Joule 쪽**은 Joule Studio로 직접 만든 에이전트를 운영하려면 BTP 계약이 있어야 합니다. SAP가 제공하는 Joule 에이전트까지 함께 쓰려면 AI Units 구독이 필요한데, 연 100개 묶음으로 팝니다. 얼마나 쓸지 모르는 단계에서는 이 최소 단위부터가 부담일 수 있습니다. 조건이 맞는 신규 고객에게는 무료 체험(AI Units 500개, 12개월)도 있으니, 대상이 되는지 SAP에 먼저 물어보세요.
+- **클로드 쪽**은 S/4HANA를 이미 쓰고 있다면 MCP 서버를 올릴 BTP(Cloud Foundry 등) 사용료와 클로드 구독이 추가로 듭니다. 이 구성 자체에는 AI Units가 필요하지 않았습니다. 다만 외부 AI의 조회가 간접 사용(디지털 액세스) 과금에 해당하는지는 계약에 따라 다를 수 있어 SAP에 확인해야 합니다.
 
 제가 두 길을 모두 바로 시험해 볼 수 있었던 것은 회사에 SAP와 AI 환경이 이미 갖춰져 있었기 때문입니다. 처음부터 시작하는 회사라면 이 준비에 드는 비용과 시간을 먼저 셈해야 합니다.
 
@@ -139,6 +139,7 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - SAP News, [SAP and Anthropic to Bring Claude to SAP Business AI Platform](https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/) (2026-05-12, 2027-01 확인)
 - SAP, [SAP API Policy (latest)](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf)
 - Model Context Protocol, [Specification (2026-07-28) — Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (2027-01 확인)
+- SAP Learning, [Identifying Key Updates to the AI Commercial Model](https://learning.sap.com/courses/positioning-ai-in-the-autonomous-enterprise-1/identifying-key-updates-to-the-ai-commercial-model_f065a4e7-5012-4a1a-9141-0088705bf8f4) (2027-01 확인)
 - SAP, [AI Units](https://www.sap.com/products/artificial-intelligence/ai-units.html) (2027-01 확인)
 - SAP, [SAP Business AI — Pricing](https://www.sap.com/products/artificial-intelligence/pricing.html) (2027-01 확인)
 - SAP Help, [Joule Studio — MCP Servers](https://help.sap.com/docs/joule-studio/joule-studio/mcp-servers) (2027-01 확인)
