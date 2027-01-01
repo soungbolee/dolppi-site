@@ -195,7 +195,7 @@ SAP의 참조 문서 컬럼에는 여러 종류의 번호가 함께 들어갑니
 
 - [온톨로지, 꼭 만들어야 할까 — LLM만 쓴 것과 비교해 보니](/posts/dynamic-ontology-1-do-we-need-it/) (1편)
 - 회사 블로그, [ERP가 바뀌면 AI가 아는 업무 지식도 따라 바뀔까?](https://blog.aspn.co.kr/dynamic-ontology-erp-knowledge-graph) (2027-01-08) — 개념, 도입 순서, SAP Ontology Manager와의 비교
-- [AI 에이전트에게 일을 맡기기 전에 — 금융보안원 17개 점검 항목, 그림으로 보기](/posts/financial-ai-agent-security-criteria-2026/) — 사람 승인을 어디에 둘지
+- [AI 에이전트에게 일을 맡기기 전에 — 금융보안원 2027년 점검 기준 28개, 쉽게 읽기](/posts/financial-ai-agent-security-criteria-2026/) — 사람 승인을 어디에 둘지
 - W3C, [RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/) — domain, range, subPropertyOf의 정의
 
 *그림은 AI와 함께 만들었습니다.*
