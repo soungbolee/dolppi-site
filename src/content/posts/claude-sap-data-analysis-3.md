@@ -108,6 +108,7 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 | 운영 환경, SAP 계약·정책 검토를 통과해야 한다 | Joule (승인 경로) — 단, 신원 전달 방식 확인 |
 | 사용자마다 볼 수 있는 범위가 달라야 하는 재무·인사 데이터 | 신원이 ERP까지 이어지는 길 — 도입 시점에 양쪽 다 시험 |
 | SAP 데이터와 메일·문서 등 다른 업무 도구를 한 대화에서 엮고 싶다 | 클로드 커넥터 — 단, 정책 확인 후 |
+| SAP AI 도입 계획이 아직 없거나, 도입 전에 쓸모부터 가늠하고 싶다 | 범용 AI(클로드 등)로 테스트 환경에서 먼저 — 단, 정책 확인 후 |
 | 아직 검증 단계, 테스트 환경에서 가능성을 보고 싶다 | 어느 쪽이든. 서버 설계를 먼저 단단히 |
 
 어느 길이든 공통으로 확인할 것은 세 가지입니다.
@@ -115,6 +116,14 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - **권한이 다른 두 사용자로** 같은 질문을 던져 결과가 다르게 나오는가, 그리고 **신원 전달에 쓰는 서명 인증서의 만료일**을 알고 있는가
 - 운영 전에 **우리 계약과 SAP API Policy**에 비춰 SAP에 확인했는가
 - 서버가 **집계하고, 적용 범위를 돌려주고, 호출 기록을 남기는가** — 이건 문이 어디든 서버의 몫입니다
+
+### 지금이라면 어느 쪽부터 시작할까
+
+Joule Studio로 에이전트를 만들어 운영하려면 기술보다 계약을 먼저 봐야 합니다. 2027년 1월에 확인한 SAP 가격 안내를 보면 기본 Joule은 SAP 클라우드 구독에 들어 있고 에이전트를 만드는 것 자체는 무료지만, 운영 환경에서 돌리는 비용은 BTP 계약에 따라 사용량만큼 붙습니다. SAP가 제공하는 Joule 에이전트는 AI Units를 따로 사야 합니다. SAP 클라우드 구독이나 BTP 계약이 없는 회사라면 그 계약부터가 시작입니다.
+
+그래서 이 계약을 하기 전에 AI를 어디에 쓸지 고민하는 회사나 SAP AI 도입 계획이 아직 없는 회사라면, **범용 AI로 가능성을 먼저 타진해 보는 것이 상당한 의미가 있다**고 생각합니다. 우리 회사 사람들이 실제로 무엇을 묻는지, 어떤 질문에 답이 맞고 어디서 틀리는지, 권한은 어디까지 이어져야 하는지를 큰 계약 없이 알 수 있습니다. 그렇게 정리한 질문 목록과 집계 기준, 권한 시험 방법은 나중에 Joule로 가더라도 그대로 쓸 수 있습니다.
+
+다만 범용 AI도 구독료는 들고, 시험이라고 해서 SAP API Policy가 비켜 가는 것도 아닙니다. 테스트 환경과 민감하지 않은 데이터로 범위를 좁히고, 이 구성으로 시험해도 되는지 SAP에 먼저 확인한 뒤 시작하세요.
 
 다음 글에서는 S/4HANA Public Cloud를 벗어나, 같은 구성을 **On-Premise S/4HANA와 ECC에 붙여 보며 바뀐 것**을 적습니다. Gateway도 HANA도 없는 ECC에서 실제로 간 길까지 다룹니다.
 
@@ -125,6 +134,7 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - SAP News, [SAP and Anthropic to Bring Claude to SAP Business AI Platform](https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/) (2026-05-12, 2027-01 확인)
 - SAP, [SAP API Policy (latest)](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf)
 - Model Context Protocol, [Specification (2026-07-28) — Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (2027-01 확인)
+- SAP, [SAP Business AI — Pricing](https://www.sap.com/products/artificial-intelligence/pricing.html) (2027-01 확인)
 - SAP Help, [Joule Studio — MCP Servers](https://help.sap.com/docs/joule-studio/joule-studio/mcp-servers) (2027-01 확인)
 - SAP Community, [Joule A2A: MCP Gateway to S/4HANA with Principal Propagation](https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-mcp-gateway-to-s-4hana-with-principal-propagation/ba-p/14508428) (2026-10-21, 2027-01 확인)
 - SAP Community, [Joule A2A: From Customer-Managed to SAP-Managed – Options for BTP Code-Based Agents](https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-from-customer-managed-to-sap-managed-options-for-btp-code-based/ba-p/14522137) (2026년 11월 기준, 2027-01 확인)
