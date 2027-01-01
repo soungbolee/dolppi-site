@@ -61,10 +61,10 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - 민감도가 낮은 마스터·구조 조회는 기술 사용자와 도구 단위 통제로 Joule에 열고,
 - 사용자별 데이터 범위가 꼭 필요한 조회는 신원이 이어지는 경로로 분리했습니다.
 
-그 뒤로 이 부분이 바뀌었습니다. 2026년 11월 기준으로 정리된 내용을 보면, **Joule Studio 2.0**에서는 같은 formation에 묶인 S/4HANA Public Cloud 같은 시스템의 OData API를 읽는 MCP 서버를 만들면 **사용자 신원 전달(principal propagation)이 기본으로 들어갑니다.** Destination이나 통신 시나리오, API 사용자를 따로 만들 필요도 없습니다. 다만 조건이 있습니다.
+그 뒤로 이 부분이 바뀌었습니다. Joule 자체가 고객이 BTP에서 구독해 Destination으로 연결하던 방식(customer-managed)에서, SAP가 운영하는 Joule Work(SAP-managed)로 옮겨 가고 있습니다. 2026년 11월 기준으로 정리된 내용을 보면, 여기에 맞춘 **Joule Studio 2.0**에서는 같은 formation에 묶인 S/4HANA Public Cloud 같은 시스템의 OData API를 읽는 MCP 서버를 만들면 **사용자 신원 전달(principal propagation)이 기본으로 들어갑니다.** Destination이나 통신 시나리오, API 사용자를 따로 만들 필요도 없습니다. 다만 조건이 있습니다.
 
 - 그 API가 신원 전달을 지원해야 합니다. 업무 영역에 따라 지원하는 API가 많지 않은 곳도 있습니다.
-- formation 밖의 시스템(On-Premise, BW 등)과 직접 만든 서드파티 MCP 서버는 아직 이 방식으로 붙지 않고 로드맵에 올라 있습니다. 그동안은 SAP Integration Suite의 MCP Gateway를 거쳐 신원을 잇는 방법이 소개되어 있습니다.
+- formation 밖의 시스템(On-Premise, BW 등)과 직접 만든 외부 MCP 서버는 아직 이 방식으로 붙지 않고 로드맵에 올라 있습니다. SAP Integration Suite의 MCP Gateway로 만든 서버를 새 에이전트에 등록하는 방법이 대안으로 거론되지만, 지금 바로 되는지 로드맵 이후인지는 분명하지 않으니 도입 전에 SAP에 확인하세요.
 
 이 글의 서버처럼 직접 만든 MCP 서버를 Destination으로 붙이는 길은 아직 이 기본 신원 전달의 범위 밖입니다. 그래서 위의 나눈 설계는 지금도 유효하고, SAP가 만든 길 안에서 시작할 수 있다면 신원 문제는 훨씬 가벼워졌습니다.
 
