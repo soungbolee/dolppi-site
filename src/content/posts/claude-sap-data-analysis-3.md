@@ -33,9 +33,9 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 
 ## 1. 연결 — Joule은 설정 두 줄, 클로드는 로그인과의 씨름
 
-**Joule 쪽**은 BTP 서브계정에 HTTP Destination을 만들고 Agent Builder의 도구 목록에서 고르면 됩니다. 놓치기 쉬운 것은 두 가지였습니다.
+**Joule 쪽**은 제가 쓴 기존(classic) Joule Studio 기준으로, BTP 서브계정에 HTTP Destination을 만들고 Agent Builder의 도구 목록에서 고르면 됩니다. 놓치기 쉬운 것은 두 가지였습니다.
 
-- (기존 Joule Studio 기준) Destination 추가 속성 `sap-joule-studio-mcp-server = true`가 없으면 Joule Studio의 MCP 서버 목록에 아예 나타나지 않습니다.
+- Destination 추가 속성 `sap-joule-studio-mcp-server = true`가 없으면 Joule Studio의 MCP 서버 목록에 아예 나타나지 않습니다.
 - Destination URL은 서버 루트까지만 적습니다. `/mcp`는 Joule Studio 쪽에서 붙입니다.
 
 이 두 가지를 알고 나면 연결 자체는 금방 끝납니다.
@@ -61,15 +61,15 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - 민감도가 낮은 마스터·구조 조회는 기술 사용자와 도구 단위 통제로 Joule에 열고,
 - 사용자별 데이터 범위가 꼭 필요한 조회는 신원이 이어지는 경로로 분리했습니다.
 
-그 뒤로 이 부분이 바뀌었습니다. Joule 자체가 고객이 BTP에서 구독해 Destination으로 연결하던 방식(customer-managed)에서, SAP가 운영하는 Joule Work(SAP-managed)로 옮겨 가고 있습니다. 여기에 맞춘 **새 Joule Studio**에서는 MCP 서버를 직접 띄우지 않습니다. 에이전트에 필요한 SAP API(OData·REST)를 Joule Studio가 골라 도구 명세로 만들고, SAP의 Agent Gateway가 그 명세대로 API를 대신 부릅니다. 인증은 **사용자 신원 전달(principal propagation)만** 지원하므로, 처음부터 로그인한 사람의 권한으로 호출됩니다. 제가 처음 부딪혔던 문제가 구조 차원에서 풀린 셈입니다.
+그 뒤로 이 부분이 바뀌었습니다. Joule 자체가 고객이 BTP에서 구독해 Destination으로 연결하던 방식(customer-managed)에서, SAP가 운영하는 Joule Work(SAP-managed)로 옮겨 가고 있습니다. 여기에 맞춘 **새 Joule Studio**에서는 MCP 서버를 직접 띄우지 않습니다. 에이전트에 필요한 SAP API(OData·REST)를 Joule Studio가 골라 도구 명세로 만들고, SAP의 Agent Gateway가 그 명세대로 API를 대신 부릅니다. 인증은 **사용자 신원 전달(principal propagation)만** 지원하므로, 처음부터 로그인한 사람의 권한으로 호출됩니다. SAP API를 부르는 범위에서는 제가 처음 부딪혔던 문제가 구조 차원에서 풀린 셈입니다.
 
 다만 지금 쓰려면 조건이 있습니다.
 
-- 에이전트와 백엔드 시스템이 formation으로 묶여 있어야 합니다.
+- 에이전트와 백엔드 시스템이 formation으로 묶여 있고, 그 formation에 SAP의 신원 전달 기능(SPII)이 켜져 있어야 합니다. 신원 전달을 지원하지 않는 API는 쓸 수 없습니다.
 - 대상은 SAP API입니다. 직접 만든 외부 MCP 서버를 붙이는 기능은 이후 릴리스로 예고되어 있고, 고객이 만든 OData 서비스(이 글의 분석용 CDS 뷰 같은)가 후보로 잡히는지는 문서에 나오지 않습니다.
 - 기능이 단계적으로 열리고 있어 리전이나 환경에 따라 아직 없을 수 있습니다.
 
-신원을 끝까지 잇는 다른 길도 공개되어 있습니다. 기존(customer-managed) Joule에 연결한 에이전트가 SAP Integration Suite의 **MCP Gateway**를 거쳐 S/4HANA를 부르면서 로그인한 사용자 신원을 유지하는 구성으로, SAP 커뮤니티에 코드와 함께 올라와 있습니다. 다만 예제는 SAP 표준 API를 도구로 바꾼 것이고, 직접 만든 MCP 서버를 게이트웨이 뒤에 두는 방법은 다루지 않습니다. MCP Gateway는 Integration Suite의 상위 에디션에서 제공됩니다. 이 구성에서 조심할 함정이 하나 있습니다. 토큰 검증 설정 하나가 틀리면 오류 없이 기술 사용자로 바뀌어 호출되고, 겉으로는 성공한 것처럼 보일 수 있습니다. 권한이 다른 두 사용자로 결과를 비교해 봐야 하는 이유입니다.
+신원을 끝까지 잇는 다른 길도 공개되어 있습니다. 기존(customer-managed) Joule에 연결한 에이전트가 SAP Integration Suite의 **MCP Gateway**를 거쳐 S/4HANA를 부르면서 로그인한 사용자 신원을 유지하는 구성으로, SAP 커뮤니티에 코드와 함께 올라와 있습니다. 다만 예제는 SAP 표준 API를 도구로 바꾼 것이고, 직접 만든 MCP 서버를 게이트웨이 뒤에 두는 방법은 다루지 않습니다. MCP Gateway는 Integration Suite의 Enhanced Edition에만 들어 있습니다. 이 구성에서 조심할 함정이 하나 있습니다. Destination에서 사용자 토큰을 검증할 주소(`x_user_token.jwks_uri`)를 빠뜨리면 오류 없이 기술 사용자로 바뀌어 호출되고, 겉으로는 성공한 것처럼 보일 수 있습니다. 권한이 다른 두 사용자로 결과를 비교해 봐야 하는 이유입니다.
 
 그래서 제 서버처럼 분석용 CDS 뷰를 집계해 돌려주는 자체 MCP 서버를 새 Joule에 그대로 붙이는 길은 아직 열려 있지 않고, 위에서 나눈 설계도 당분간 유효합니다. 반대로 표준 SAP API 조회로 충분하다면, 새 Joule Studio에서는 신원 문제가 훨씬 가벼워졌습니다.
 
@@ -132,8 +132,8 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - SAP, [SAP API Policy (latest)](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf)
 - Model Context Protocol, [Specification (2026-07-28) — Authorization](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-11 확인)
 - SAP Help, [Joule Studio — MCP Servers](https://help.sap.com/docs/joule-studio/joule-studio/mcp-servers) (2027-01 확인)
-- SAP Community, [Joule A2A: MCP Gateway to S/4HANA with Principal Propagation](https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-mcp-gateway-to-s-4hana-with-principal-propagation/ba-p/14508428) (2027-01 확인)
-- saptix, [Joule A2A: From Customer-Managed To SAP-Managed — Options For BTP Code-Based Agents](https://saptix.com/2026/11/24/joule-a2a-from-customer-managed-to-sap-managed-options-for-btp-code-based-agents/) (2026-11-24, Joule Studio 2.0의 MCP 서버 신원 전달, 2027-01 확인)
+- SAP Community, [Joule A2A: MCP Gateway to S/4HANA with Principal Propagation](https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-mcp-gateway-to-s-4hana-with-principal-propagation/ba-p/14508428) (2026-10-21, 2027-01 확인)
+- saptix, [Joule A2A: From Customer-Managed To SAP-Managed — Options For BTP Code-Based Agents](https://saptix.com/2026/11/24/joule-a2a-from-customer-managed-to-sap-managed-options-for-btp-code-based-agents/) (2026-11-23, 2027-01 확인)
 - Claude Help Center, [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) (2026-11 확인)
 
 ---

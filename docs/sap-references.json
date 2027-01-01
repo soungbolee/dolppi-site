@@ -4,10 +4,10 @@
   "items": [
     {"id": "joule_studio_mcp_servers", "title": "SAP Help — Joule Studio: MCP Servers", "kind": "web", "cited": "2027-01-01 확인",
      "url": "https://help.sap.com/docs/joule-studio/joule-studio/mcp-servers",
-     "watch": "SAP API(OData·REST)만 대상, 인증은 principal propagation만, formation 필요, 외부 MCP 서버 연결은 이후 릴리스 예정, 단계적 출시", "used_by": ["claude-sap-data-analysis-3"]},
-    {"id": "community_joule_a2a_mcp_gateway_pp", "title": "SAP Community — Joule A2A: MCP Gateway to S/4HANA with Principal Propagation", "kind": "web", "cited": "2027-01-01 확인",
+     "watch": "SAP API(OData·REST)만 대상, 인증은 principal propagation만, formation과 SPII 필요, 외부 API·외부 MCP 서버(Path B)는 이후 릴리스 예정, 단계적 출시", "used_by": ["claude-sap-data-analysis-3"]},
+    {"id": "community_joule_a2a_mcp_gateway_pp", "title": "SAP Community — Joule A2A: MCP Gateway to S/4HANA with Principal Propagation", "kind": "web", "cited": "2026-10-21 게시, 2027-01-01 원문 확인",
      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-mcp-gateway-to-s-4hana-with-principal-propagation/ba-p/14508428",
-     "watch": "customer-managed Joule A2A 에이전트 → Integration Suite MCP Gateway → SAML Bearer → S/4HANA, 상위 에디션 필요, 토큰 검증 설정 오류 시 기술 사용자로 조용히 대체", "used_by": ["claude-sap-data-analysis-3"]},
+     "watch": "customer-managed Joule A2A 에이전트 → Integration Suite MCP Gateway → SAML Bearer → S/4HANA, Enhanced Edition 필요, x_user_token.jwks_uri 누락 시 기술 사용자로 조용히 대체", "used_by": ["claude-sap-data-analysis-3"]},
     {"id": "sap_api_policy", "title": "SAP API Policy", "kind": "pdf_versioned", "cited": "v.4.2026a (2026-04-25)",
      "url": "https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf",
      "watch": "1.1(공개 API만), 1.2, 2.2.2((반)자율·생성형 AI의 API 호출 금지와 SAP 승인 경로 예외), 3항(우회 금지)",
