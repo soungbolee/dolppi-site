@@ -25,7 +25,7 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 |---|---|---|
 | 서버를 붙이는 곳 | BTP 서브계정의 Destination | 클로드의 사용자 지정 커넥터 (공개 인터넷 주소) |
 | 로그인 | Destination이 서버에 접속 | 사용자가 OAuth로 직접 로그인 |
-| 사용자 권한 전달 | 제가 확인한 시점(2026년 7~8월)에는 첫 단계에서 서비스 신원으로 호출됨 | 로그인한 사람의 신원을 ERP까지 이을 수 있었음 |
+| 사용자 권한 전달 | 처음 붙였을 때는 서비스 신원으로 호출됨. 지금은 Joule Studio 2.0에서 S/4HANA Public Cloud API를 읽는 MCP 서버에 기본으로 이어짐(조건 있음) | 로그인한 사람의 신원을 ERP까지 이을 수 있었음 |
 | SAP API Policy 앞에서 | SAP가 예로 든 승인 경로 | SAP 바깥의 AI — 계약·정책 확인 필요 |
 | 쓰는 사람의 화면 | SAP 업무 화면 안 | 클로드 대화창 (다른 업무 도구와 함께) |
 
@@ -56,10 +56,17 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 
 **클로드 쪽**은 사용자가 OAuth로 직접 로그인하니, 그 신원을 ERP까지 잇는 구성이 가능했습니다. 위에서 적은 "신뢰가 맺어진 로그인 경로"가 바로 그 고리입니다. 권한이 다른 두 사용자로 같은 질문을 던져 결과가 다르게 나오는 것을 확인했습니다.
 
-**Joule 쪽**은 제가 확인한 2026년 7~8월 시점에는 사정이 달랐습니다. Joule이 Destination을 통해 MCP 서버를 부를 때 서비스 신원으로 호출되어, 사용자 신원이 첫 단계에서 이어지지 않았습니다. 그래서 설계를 나눴습니다.
+**Joule 쪽**은 제가 처음 붙였을 때 사정이 달랐습니다. Joule이 Destination을 통해 MCP 서버를 부를 때 서비스 신원으로 호출되어, 사용자 신원이 첫 단계에서 이어지지 않았습니다. 그래서 설계를 나눴습니다.
 
 - 민감도가 낮은 마스터·구조 조회는 기술 사용자와 도구 단위 통제로 Joule에 열고,
 - 사용자별 데이터 범위가 꼭 필요한 조회는 신원이 이어지는 경로로 분리했습니다.
+
+그 뒤로 이 부분이 바뀌었습니다. 2026년 11월 기준으로 정리된 내용을 보면, **Joule Studio 2.0**에서는 같은 formation에 묶인 S/4HANA Public Cloud 같은 시스템의 OData API를 읽는 MCP 서버를 만들면 **사용자 신원 전달(principal propagation)이 기본으로 들어갑니다.** Destination이나 통신 시나리오, API 사용자를 따로 만들 필요도 없습니다. 다만 조건이 있습니다.
+
+- 그 API가 신원 전달을 지원해야 합니다. 업무 영역에 따라 지원하는 API가 많지 않은 곳도 있습니다.
+- formation 밖의 시스템(On-Premise, BW 등)과 직접 만든 서드파티 MCP 서버는 아직 이 방식으로 붙지 않고 로드맵에 올라 있습니다. 그동안은 SAP Integration Suite의 MCP Gateway를 거쳐 신원을 잇는 방법이 소개되어 있습니다.
+
+이 글의 서버처럼 직접 만든 MCP 서버를 Destination으로 붙이는 길은 아직 이 기본 신원 전달의 범위 밖입니다. 그래서 위의 나눈 설계는 지금도 유효하고, SAP가 만든 길 안에서 시작할 수 있다면 신원 문제는 훨씬 가벼워졌습니다.
 
 이 부분은 SAP가 빠르게 바꾸고 있는 영역입니다. Joule로 가기로 했다면 **도입 시점에 신원 전달 방식부터 다시 확인**하기를 권합니다. 신원을 잇는 방법과 끊기기 쉬운 지점은 [AI가 ERP를 조회할 때, 사용자 권한은 어떻게 지켜질까?](https://blog.aspn.co.kr/ai-agent-erp-user-authorization)에 따로 정리했습니다.
 
@@ -119,6 +126,7 @@ SAP 데이터를 AI에게 물어보게 하려는 회사가 가장 먼저 듣는 
 - SAP News, [SAP and Anthropic to Bring Claude to SAP Business AI Platform](https://news.sap.com/2026/05/sap-anthropic-to-bring-claude-sap-business-ai-platform/) (2026-05-12, 2026-12 확인)
 - SAP, [SAP API Policy (latest)](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf)
 - Model Context Protocol, [Specification (2026-07-28) — Authorization](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-11 확인)
+- saptix, [Joule A2A: From Customer-Managed To SAP-Managed — Options For BTP Code-Based Agents](https://saptix.com/2026/11/24/joule-a2a-from-customer-managed-to-sap-managed-options-for-btp-code-based-agents/) (2026-11-24, Joule Studio 2.0의 MCP 서버 신원 전달, 2027-01 확인)
 - Claude Help Center, [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) (2026-11 확인)
 
 ---
